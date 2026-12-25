@@ -1,5 +1,65 @@
+# Local settings and secrets: never commit these. setup.example.toml is the
+# shareable pattern; the real setup.toml (usually in data/) is personal.
+.env
+.env.*
+!.env.example
+.envrc
+setup.toml
+setup.before.toml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+cookies.txt
+*cookies*.json
+*cookies*.txt
+*token*.json
+*token*.txt
+*secret*.json
+*secret*.txt
+secrets/
+.secrets/
+*credentials*.json
+*credentials*.txt
+credentials/
+.credentials/
+
+# Python caches, test caches and build products
 __pycache__/
-*.pyc
-data/
-node_modules/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
 .venv/
+venv/
+
+# Node
+node_modules/
+
+# macOS / Swift
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local runtime data and logs
+data/
+*.log
+Thumbs.db
+Desktop.ini
