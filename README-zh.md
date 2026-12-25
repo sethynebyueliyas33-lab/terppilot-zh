@@ -2,7 +2,7 @@
 
 Windows 上最接近 Skydive 味道的语音控制：点一下，顶部灵动岛亮起来，直接说话它就干活。
 
-上游项目：[OnlyTerp/TerpPilot](https://github.com/OnlyTerp/TerpPilot) v0.4.17，Apache-2.0。本仓库是汉化 + 形式魔改版，改动见下。原版 README 见 [README.md](README.md)。
+上游项目：[OnlyTerp/TerpPilot](https://github.com/OnlyTerp/TerpPilot) v0.4.20，Apache-2.0。本仓库是汉化 + 形式魔改版，改动见下。原版 README 见 [README.md](README.md)。
 
 ## 它长什么样
 
