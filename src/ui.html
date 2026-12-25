@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>TerpPilot</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>TerpPilot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07070a">
 <style>
 :root{--ground:#07070a;--raised:#121217;--line:rgba(255,255,255,.09);--ink:#f1f1f4;--soft:#a3a3b0;--live:#b6ff3b;--hold:#ffb224;--bad:#ff6b5e;
@@ -70,32 +70,32 @@ select{max-width:132px;appearance:none;text-transform:capitalize}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
-<button id="size" aria-label="Bigger window"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arrow"/></svg></button>
+<button id="size" aria-label="放大窗口"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="arrow"/></svg></button>
 <div id="sky"><canvas id="ring" aria-hidden="true"></canvas><div id="mood" role="status" aria-live="polite"></div></div>
 <main>
- <section id="talk" aria-label="Conversation"><div id="you"></div><div id="her" aria-live="polite"></div></section>
+ <section id="talk" aria-label="对话"><div id="you"></div><div id="her" aria-live="polite"></div></section>
  <section id="ask" hidden aria-live="assertive"><h2 id="what"></h2><p id="item"></p>
-  <div class="row"><button class="yes" id="yes">Yes, do it</button><button class="grow" id="no">No</button></div></section>
- <section id="work" hidden aria-label="What TerpPilot is doing"><ul id="steps"></ul><div id="took"></div></section>
+  <div class="row"><button class="yes" id="yes">是，就这样做</button><button class="grow" id="no">No</button></div></section>
+ <section id="work" hidden aria-label="TerpPilot 正在做什么"><ul id="steps"></ul><div id="took"></div></section>
 </main>
 <footer>
- <div class="row" id="idle"><button class="go" id="call" disabled>Start talking</button><select id="voice" aria-label="Voice"></select></div>
- <div class="row" id="live" hidden><button class="grow" id="mute" aria-pressed="false">Mute</button><button class="grow" id="halt">Stop job</button><button class="grow off" id="hang">End call</button></div>
+ <div class="row" id="idle"><button class="go" id="call" disabled>开始说话</button><select id="voice" aria-label="语音"></select></div>
+ <div class="row" id="live" hidden><button class="grow" id="mute" aria-pressed="false">静音</button><button class="grow" id="halt">停止任务</button><button class="grow off" id="hang">结束通话</button></div>
  <div id="hint"></div>
 </footer>
 <script>
 const $=i=>document.getElementById(i), K=new URLSearchParams(location.search), key=K.get('k'), test=K.has('test');
 let tries=0,opening=false,ws,pc,mic,ctx,ear,mouth,near=null,feed,mood='warming',since=0,busy=false,holding=false,ready=false,keyName='',fresh=false;
 const send=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
-const HINT=()=>keyName?keyName+' starts and ends a call from anywhere':'';
-const words={warming:['Waking up','a few seconds'],idle:['Ready','your microphone is off'],calling:['Connecting',''],listening:['Listening',''],speaking:['',''],working:['Working',''],thinking:['Thinking',''],hold:['Your call','say yes or no'],ended:['Ready','your microphone is off'],broken:['Could not start','']};
+const HINT=()=>keyName?keyName+' 在任何地方开始和结束通话':'';
+const words={warming:['唤醒中','几秒'],idle:['就绪','你的麦克风关着'],calling:['连接中',''],listening:['正在聆听',''],speaking:['',''],working:['工作中',''],thinking:['思考中',''],hold:['你的通话','说行或不行'],ended:['就绪','你的麦克风关着'],broken:['启动失败','']};
 function show(m,extra){mood=m;since=performance.now();const w=words[m]||['',''];$('mood').replaceChildren();if(w[0]){const b=document.createElement('b');b.textContent=w[0];$('mood').append(b)}const t=extra??w[1];if(t)$('mood').append(t);
  const on=!['warming','idle','calling','ended','broken'].includes(m);$('live').hidden=!on;$('idle').hidden=on;$('call').disabled=!ready||m==='calling'}
 const settle=()=>show(holding?'hold':busy?busy:'listening');
 function connect(){ws=new WebSocket(`ws://127.0.0.1:${location.port}/live?k=${encodeURIComponent(key)}`);
  ws.onopen=()=>{told='';fit()};
  ws.onmessage=e=>on(JSON.parse(e.data));
- ws.onclose=()=>{hang(false);ready=false;show('broken');$('hint').textContent='TerpPilot stopped. Close this window and open it again.'}}
+ ws.onclose=()=>{hang(false);ready=false;show('broken');$('hint').textContent='TerpPilot 已停止。关掉窗口重新打开。'}}
 function on(m){
  switch(m.t){
  case'warming':voices(m.voices);show('warming');break;
@@ -104,19 +104,19 @@ function on(m){
  case'broken':ready=false;show('broken');$('her').textContent=m.why;break;
  case'answer':pc&&pc.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(e=>fail(e));break;
  case'failed':fail(m.why);break;
- case'again':send({t:'end'});hang(true);call();$('hint').textContent='Reconnecting. Please say that again.';break;
+ case'again':send({t:'end'});hang(true);call();$('hint').textContent='重连中，请再说一遍。';break;
  case'toggle':pc?end():call();break;
  case'heard':if(m.text){if(fresh){fresh=false;$('work').hidden=true}$('you').textContent=m.text;if(!busy&&!holding&&mood!=='listening')show('listening')}break;
  case'said':if(m.text){$('her').textContent=m.text;$('her').scrollTop=1e6}break;
  case'job':blip();break;
  case'working':busy='working';fresh=false;$('work').hidden=true;$('steps').replaceChildren();$('took').textContent='';settle();break;
- case'thinking':busy='thinking';settle();if(m.web)$('hint').textContent='Checking the web';if(m.picture)$('hint').textContent='Looking at the window';break;
+ case'thinking':busy='thinking';settle();if(m.web)$('hint').textContent='正在查网';if(m.picture)$('hint').textContent='正在看窗口';break;
  case'step':{const li=document.createElement('li');li.textContent=m.text;if(!m.ok)li.className='bad';$('steps').append(li);$('work').hidden=false;$('work').scrollTop=1e6;break}
- case'ring':chime();$('her').textContent=m.text;$('hint').textContent='Timer';break;
+ case'ring':chime();$('her').textContent=m.text;$('hint').textContent='计时器';break;
  case'note':$('hint').textContent=m.text;break;
- case'hold':holding=true;$('what').textContent=m.what;$('item').textContent=m.item||'TerpPilot will only do this if you say yes.';$('ask').hidden=false;$('work').hidden=true;settle();break;
+ case'hold':holding=true;$('what').textContent=m.what;$('item').textContent=m.item||'你点头 TerpPilot 才会做。';$('ask').hidden=false;$('work').hidden=true;settle();break;
  case'held':holding=false;$('ask').hidden=true;$('work').hidden=!$('steps').children.length;settle();break;
- case'result':busy=false;$('took').textContent=(m.status==='stopped'?'Stopped after ':m.status==='done'?'Done in ':'Took ')+(m.ms/1000).toFixed(1)+' s';$('hint').textContent='';fresh=true;settle();break;
+ case'result':busy=false;$('took').textContent=(m.status==='stopped'?'停下，用时 ':m.status==='done'?'完成，用时 ':'用了 ')+(m.ms/1000).toFixed(1)+' 秒';$('hint').textContent='';fresh=true;settle();break;
  case'ended':if(m.why)hang(false,m.why);break; /* without a reason it was this window that ended it, and a new call may already be open */
  case'play':feed&&feed(m.clip);break;
  }}
@@ -132,28 +132,28 @@ async function call(){
   pc.addTrack(mic.getAudioTracks()[0],mic);
   const dc=pc.createDataChannel('oai-events');dc.onopen=()=>{if(me===pc){tries=0;settle();send({t:'open'});listen()}};
   setTimeout(()=>{if(me!==pc||dc.readyState==='open')return;send({t:'slow',ice:pc.iceConnectionState,state:pc.connectionState,answered:!!pc.remoteDescription});
-   if(tries++){tries=0;fail('The voice did not connect. Try again.')}else{send({t:'end'});hang(true);call()}},8000);
+   if(tries++){tries=0;fail('语音没连上。再试一次。')}else{send({t:'end'});hang(true);call()}},8000);
   pc.ontrack=e=>{const a=new Audio();a.srcObject=e.streams[0];a.play();pc.sound=a;mouth=meter(e.streams[0]);hearing()};
-  pc.onconnectionstatechange=()=>{if(me===pc&&['failed','disconnected'].includes(pc.connectionState)){send({t:'end'});hang(false,'The connection dropped.')}};
+  pc.onconnectionstatechange=()=>{if(me===pc&&['failed','disconnected'].includes(pc.connectionState)){send({t:'end'});hang(false,'连接断了。')}};
   await pc.setLocalDescription(await pc.createOffer());
   await new Promise(r=>{if(pc.iceGatheringState==='complete')r();pc.onicegatheringstatechange=()=>pc&&pc.iceGatheringState==='complete'&&r();setTimeout(r,1500)});
   send({t:'offer',sdp:pc.localDescription.sdp,voice:$('voice').value});
- }catch(e){fail(e.name==='NotAllowedError'?'Windows or this window blocked the microphone. Allow it, then start again.':e.name==='NotFoundError'?'No microphone was found. Plug one in, then start again.':String(e.message||e))}
+ }catch(e){fail(e.name==='NotAllowedError'?'Windows 或此窗口拦了麦克风。允许后再开始。':e.name==='NotFoundError'?'没找到麦克风。插上再开始。':String(e.message||e))}
  finally{opening=false}}
 function fail(why){send({t:'end'});hang(false,String(why))}
 function end(){send({t:'end'});hang(true)}
 function hang(_,why){busy=holding=false;$('ask').hidden=true;
  if(mic)mic.getTracks().forEach(t=>t.stop());if(pc){pc.sound&&(pc.sound.srcObject=null);const p=pc;pc=null;p.close()}
- if(near)near.close();near=null;mic=ear=mouth=null;$('mute').setAttribute('aria-pressed','false');$('mute').textContent='Mute';show(ready?'ended':'warming');$('hint').textContent=why||HINT()}
+ if(near)near.close();near=null;mic=ear=mouth=null;$('mute').setAttribute('aria-pressed','false');$('mute').textContent='静音';show(ready?'ended':'warming');$('hint').textContent=why||HINT()}
 $('call').onclick=call;$('hang').onclick=end;$('halt').onclick=()=>send({t:'stop'});
 $('yes').onclick=()=>send({t:'answer',yes:true});$('no').onclick=()=>send({t:'answer',yes:false});
-$('mute').onclick=()=>{if(!mic)return;const t=mic.getAudioTracks()[0];t.enabled=!t.enabled;$('mute').textContent=t.enabled?'Mute':'Unmute';$('mute').setAttribute('aria-pressed',String(!t.enabled));if(!busy&&!holding)show('listening',t.enabled?'':'muted')};
+$('mute').onclick=()=>{if(!mic)return;const t=mic.getAudioTracks()[0];t.enabled=!t.enabled;$('mute').textContent=t.enabled?'静音':'取消静音';$('mute').setAttribute('aria-pressed',String(!t.enabled));if(!busy&&!holding)show('listening',t.enabled?'':'muted')};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(holding)send({t:'answer',yes:false});else if(busy)send({t:'stop'})}});
 /* small by default; the app keeps the window's bottom right corner where it is */
 let small=localStorage.big!=='1',told='';
 function fit(){const w=small?372:400,h=small?Math.min(420,Math.ceil(document.body.scrollHeight)):667,r=devicePixelRatio,s=[Math.round((w+outerWidth-innerWidth)*r),Math.round((h+outerHeight-innerHeight)*r)];
  if(String(s)!==told&&ws&&ws.readyState===1){told=String(s);send({t:'size',w:s[0],h:s[1]})}}
-function dress(){document.body.classList.toggle('small',small);$('arrow').setAttribute('d',small?'M8 1.5h4.5V6M6 12.5H1.5V8M12.5 1.5 8 6M1.5 12.5 6 8':'M12.5 6H8V1.5M1.5 8H6v4.5M8 6l4.5-4.5M6 8l-4.5 4.5');$('size').setAttribute('aria-label',small?'Bigger window':'Smaller window');fit()}
+function dress(){document.body.classList.toggle('small',small);$('arrow').setAttribute('d',small?'M8 1.5h4.5V6M6 12.5H1.5V8M12.5 1.5 8 6M1.5 12.5 6 8':'M12.5 6H8V1.5M1.5 8H6v4.5M8 6l4.5-4.5M6 8l-4.5 4.5');$('size').setAttribute('aria-label',small?'放大窗口':'缩小窗口');fit()}
 $('size').onclick=()=>{small=!small;localStorage.big=small?'0':'1';dress()};
 new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});dress();
 /* a timer went off */

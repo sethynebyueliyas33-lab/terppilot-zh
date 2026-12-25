@@ -55,7 +55,7 @@ def day(at=None):
 
 def window(minutes):
     """The time a plan's limit is for."""
-    return {300: "these 5 hours", 1440: "today", 10080: "this week"}.get(minutes) or (f"these {minutes / 1440:.0f} days" if minutes and minutes > 1440 else f"these {minutes / 60:.0f} hours" if minutes else "now")
+    return {300: "这 5 小时", 1440: "今天", 10080: "本周"}.get(minutes) or (f"这 {minutes / 1440:.0f} 天" if minutes and minutes > 1440 else f"这 {minutes / 60:.0f} 小时" if minutes else "现在")
 
 
 class Count:
@@ -177,7 +177,7 @@ class Book:
     @odd
     def claude(self, info):
         """And as Claude Code tells it, after an answer."""
-        name = lambda kind: window(dict(five_hour=300, seven_day=10080).get(kind)) if kind in ("five_hour", "seven_day") else "this week, " + kind.removeprefix("seven_day_").replace("_", " ")
+        name = lambda kind: window(dict(five_hour=300, seven_day=10080).get(kind)) if kind in ("five_hour", "seven_day") else "本周，" + kind.removeprefix("seven_day_").replace("_", " ")
         several = info.get("unifiedWindows") or ({info["rateLimitType"]: info} if info.get("rateLimitType") and info.get("utilization") is not None else {})
         self.plan("Claude", [(name(k), 100 * w["utilization"], w.get("resetsAt")) for k, w in several.items() if w.get("utilization") is not None])
 
@@ -193,7 +193,7 @@ class Book:
                 before, again = self.warned.get((p["who"], p["what"]), (0, 0))
                 if level and (level > before or p["again"] > again + 3600):     # the time at which it starts again is told a little differently each time
                     self.warned[p["who"], p["what"]] = level, p["again"]
-                    return f"Your {p['who']} plan is {p['used']}% used for {p['what']}"
+                    return f"你的 {p['who']} 套餐{p['what']}已用 {p['used']}%"
         return ""
 
     # ---- for the page and for his ears ----------------------------------------------
@@ -213,24 +213,24 @@ class Book:
     def aloud(self):
         with self.lock:
             self.tick()
-            say = lambda c, call: ", ".join(x for x in (f"{spell(c.call)} of calls" if call and c.call >= 30 else "", asked(c)) if x) or "nothing yet"
-            now, plans = f"This call: {spell(self.now.call)}, {asked(self.now)}. " if self.since is not None else "", self.current()
-            return now + f"Today: {say(self.today(), True)}." + "".join(f" Your {p['who']} plan is {p['used']} percent used for {p['what']}." for p in plans)
+            say = lambda c, call: "，".join(x for x in (f"通话 {spell(c.call)}" if call and c.call >= 30 else "", asked(c)) if x) or "还没有"
+            now, plans = f"本次通话：{spell(self.now.call)}，{asked(self.now)}。" if self.since is not None else "", self.current()
+            return now + f"今天：{say(self.today(), True)}。" + "".join(f"你的 {p['who']} 套餐{p['what']}已用百分之{p['used']}。" for p in plans)
 
 
 def asked(c):
     n, tokens = sum(x[0] for x in c.by.values()), sum(x[1] + x[3] for who, x in c.by.items() if who != HERE)
-    return f"{n} question{'s' * (n != 1)} to the model" + (f", {many(tokens)} tokens" if tokens else "")
+    return f"问模型 {n} 次" + (f"，{many(tokens)}令牌" if tokens else "")
 
 
 def many(n):
-    return f"about {n / 1e6:.1f} million" if n >= 1e6 else f"about {n / 1000:.0f} thousand" if n >= 1000 else str(n)
+    return f"约 {n / 1e6:.1f} 百万" if n >= 1e6 else f"约 {n / 1000:.0f} 千" if n >= 1000 else str(n)
 
 
 def spell(seconds):
     n = round(seconds / 60) if seconds >= 90 else round(seconds)
-    unit = "minute" if seconds >= 90 else "second"
-    return f"{n} {unit}{'s' * (n != 1)}"
+    unit = "分钟" if seconds >= 90 else "秒"
+    return f"{n} {unit}"
 
 
 book = Book()

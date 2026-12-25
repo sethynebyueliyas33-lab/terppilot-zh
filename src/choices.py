@@ -47,44 +47,44 @@ SPEECH = [f"http://127.0.0.1:{port}/v1" for port in (5001, 8000, 8004, 8080, 888
 SENTENCE, SOUNDS = "Open the calculator.", "Hi, this is Terp. This is how I would sound."
 QUESTION, RULES = "Why is the sky blue?", "You are TerpPilot, a voice assistant on somebody's PC. Answer in one short sentence, as you would say it out loud."
 WAITS = dict(local=240, claude=45, chatgpt=45, api=45, speech=120)          # seconds a trial may take. A model at home is read from disk first
-EARS = [("auto", "Best for this PC", "The large model on a graphics card, a small one without"), ("large", "Large", "Most accurate. Wants a graphics card"), ("small", "Small", "Quick on any PC"),
-        ("tiny", "Smallest", "For slow PCs"), ("elevenlabs", "ElevenLabs", "Knows the names on your screen. Your voice in a call and names from the window in front go to ElevenLabs, on your own key"), ("off", "Off", "Short commands wait for the live voice")]
+EARS = [("auto", "这台电脑最好", "有显卡用大模型，没有用小模型"), ("large", "大", "最准。想要显卡"), ("small", "小", "任何电脑都快"),
+        ("tiny", "最小", "给慢电脑"), ("elevenlabs", "ElevenLabs", "认识你屏幕上的名字。通话时你的声音和前面窗口的名字会发到 ElevenLabs，用你自己的密钥"), ("off", "关", "短指令等实时语音")]
 OURS = "# Written by the settings page. setup.example.toml shows everything that can stand here.\n"
-PARTS = dict(tunes=("Music", "Finds music and plays it, without leaving what you work on"),
-             draw=("Drawing", "Circles, diagrams and lessons on your screen"), strokes=("Drag and draw in apps", "Sliders, maps, shapes in drawing apps"),
-             agents=("Messages to AI apps", "Writes to your other AI apps and reads their answers"), workers=("Background agents", "Research, writing and code while you go on, done by Claude"),
-             pdfform=("PDF forms", "Fills in a copy of a PDF form from what you say or what is on the screen"),
-             meetings=("Video calls", "Mutes you, camera off, leaves the call. Writes instead of talking while you are in one"),
-             fixit=("Fixing the PC", "Finds why the printer, Wi-Fi, sound or updates fail or the PC is slow, and repairs it after your yes"), space=("Disk and start", "What fills the disk, copies of files, what starts with Windows"), system=("Windows and files", "Arranging windows, finding files, clipboard, screenshots"), habits=("Routines", "Several steps with one word, watching for things, timers"),
-             guide=("Show me how", "Points at each step and waits for you"), lesson=("Lessons", "What you showed it as a file for somebody else, and lessons others made"), follow=("Follow a video with you", "A YouTube lesson stops after each step until you did it"), media=("Video and files", "Cuts, subtitles, conversions"), obs=("OBS", "Scenes, sources, your microphone, clips and the stream"),
-             listen=("Reading out loud", "Reads pages to you. Hears what the PC plays as well, once you switch that on below"), hello=("What you can say", "Tells you what fits where you are, and gives a tip now and then"),
-             privacy=("Forgetting", "Forgets when you ask, and deletes old call logs. Apps you keep private stay private either way"),
-             hearsay=("Listening for a name", "Tells you when this PC plays your name or a word you wait for, and plays the last seconds again, slower. Only after you ask, and the bar shows it"),
-             styles=("Dictation fits the program", "Chats, mails, searches and code each in their way, and saved texts"),
-             inbox=("Notifications", "What did I miss, and who wrote. Has a switch of its own below"),
-             teach=("Learn by watching", "Do it once while it watches, and it becomes a routine"), rest=("You do the rest", "Put one row of a list into a form while it watches, and it does the other rows after your yes"), pickers=("Dates, colors and files", "Calendars, long lists, color fields and attaching files"),
-             office=("Word, Excel, LibreOffice", "Works in the program itself, so big jobs take a moment"), bulk=("Whole lists", "Archives, ticks or answers many at once, after you see how many"),
-             count=("Counting out loud", "You call out names and numbers, it fills in the list and says them back"), across=("From one app to another", "Copies names, prices and rows between a page, a sheet and a form"), gdocs=("Google Sheets and Docs", "Reads all of it and fills in cells and text in the browser"), surf=("Browser", "Tabs, cookie notices, zoom, going back"),
-             servers=("Connected servers", "Uses the MCP servers named in data/setup.toml. Asks before anything is sent or changed"),
-             chores=("Pictures, bin, Bluetooth", "Pictures smaller, as JPG or in one PDF, the Recycle Bin, Bluetooth and Wi-Fi. Your own pictures stay as they are"),
-             narrate=("Say it again", "Repeats itself, goes on after you cut in, tells you what it did and what is on the screen. Has a switch of its own below"),
-             lists=("Lists and notes", "Shopping, to-do and quick notes, in plain text files"),
-             weather=("Weather", "The forecast for your town or any other. Only the town goes out. Weather data by Open-Meteo.com"),
-             reader=("Reading pages", "Answers about what a page says, also the part you do not see"), redpen=("Check before sending", "Marks wrong dates, sums, names and typos in what you wrote"), papers=("Your documents", "Answers from your PDFs, letters and sheets, with the page. Keeps their text on this PC"), agenda=("Your calendar", "What is on, when you are free, and a summary of your day. Only reads"), memory=("Memory", "What you told it to remember, and the quick ways it learned"),
-             pins=("Sticky notes", "A small note beside a name, an error or a page whenever it comes up"),
-             tweaks=("Windows without the nagging", "Ads and tips off, file endings shown, the old right-click menu. Asks first, and puts each back"),
-             programs=("Installing programs", "Installs, updates and removes programs by name. Always asks first"),
-             skills=("Your skills", "Works by the skills of Claude Code and Codex on this PC, when you name one"),
-             java=("Java programs", "Switches Java's own bridge on when you ask for something in a Java program. Asks first"),
-             gaming=("Games and streams", "Quieter games while it talks, and no pop-ups while you are live"),
-             gamefeed=("Your numbers in a game", "Health, money and score from Counter-Strike 2 and Dota 2 themselves"),
-             handover=("Your part", "Waits while you sign in or type a code, then goes on by itself"))
-PARTS["mailweb"] = "Web mail and calendar", "Finds, answers and clears mail in Gmail or Outlook in the browser, and adds to your calendar. Asks before anything is deleted or ended"
-PARTS["meter"] = "Usage", "Answers how much you used, and sets limits when you say so"      # not in the list above: every lane writes there
-PARTS["react"] = "The right moment", "Presses something on a web page the moment it appears, and plays 2048"
+PARTS = dict(tunes=("音乐", "找歌放歌，不打断你正在做的事"),
+             draw=("绘图", "在屏幕上画圈、画图、讲解"), strokes=("在应用里拖拽绘图", "滑杆、地图、绘图应用里的形状"),
+             agents=("给 AI 应用发消息", "给你的其他 AI 应用写消息，读它们的回答"), workers=("后台智能体", "你继续忙，它做研究、写作和代码，由 Claude 干"),
+             pdfform=("PDF 表单", "按你说的或屏幕上的，填一份 PDF 表单副本"),
+             meetings=("视频通话", "静音、关摄像头、离开通话。通话中改打字代替说话"),
+             fixit=("修电脑", "找打印机、Wi-Fi、声音或更新为什么坏、电脑为什么慢，你点头后修"), space=("磁盘和开机", "什么占磁盘、文件副本、什么随 Windows 启动"), system=("Windows 和文件", "排窗口、找文件、剪贴板、截图"), habits=("例行任务", "一句话多步、盯着事情、计时器"),
+             guide=("教我怎么做", "一步步指给你，等你做"), lesson=("讲解", "把你演示的做成给别人的文件，还有别人做的讲解"), follow=("陪你看视频", "YouTube 讲解每一步停下，等你做完"), media=("视频和文件", "剪切、字幕、转换"), obs=("OBS", "场景、来源、麦克风、片段和直播"),
+             listen=("朗读", "读页面给你听。打开下面那个后，也听电脑播放的声音"), hello=("你能说什么", "告诉你在这里什么能说，偶尔给个提示"),
+             privacy=("忘掉", "你让忘就忘，删旧通话记录。你设为私密的应用一直私密"),
+             hearsay=("听名字", "电脑播放你的名字或你等的话时告诉你，再慢放最后几秒。只有你问了才行，胶囊条会显示"),
+             styles=("听写按程序来", "聊天、邮件、搜索、代码各写各的，还有保存的文本"),
+             inbox=("通知", "我错过了什么、谁写了。下面有它自己的开关"),
+             teach=("看你做一遍学", "你做一次它看着，就变成例行任务"), rest=("剩下的你做", "它看着时把清单一行填进表单，你点头后它做剩下的行"), pickers=("日期、颜色和文件", "日历、长清单、颜色框和附件"),
+             office=("Word、Excel、LibreOffice", "在程序本身里干，所以大活要等一会儿"), bulk=("整份清单", "一次归档、勾选或回答很多，先让你看有多少"),
+             count=("出声数数", "你念名字和数字，它填清单再念回来"), across=("从一个应用到另一个", "在页面、表格和表单之间复制名字、价格和行"), gdocs=("Google 表格和文档", "在浏览器里读全部内容，填格子和文字"), surf=("浏览器", "标签页、Cookie 提示、缩放、返回"),
+             servers=("连接的服务器", "用 data/setup.toml 里写的 MCP 服务器。发送或更改前先问"),
+             chores=("图片、回收站、蓝牙", "图片变小、转 JPG 或合成一个 PDF，回收站、蓝牙和 Wi-Fi。你的原图不动"),
+             narrate=("再说一遍", "重复自己、你打断后继续、告诉你它做了什么和屏幕上有什么。下面有它自己的开关"),
+             lists=("清单和笔记", "购物、待办和随手记，纯文本文件"),
+             weather=("天气", "你城镇或别处的预报。只有城镇名发出去。天气数据来自 Open-Meteo.com"),
+             reader=("读页面", "回答页面说了什么，包括你看不到的部分"), redpen=("发送前检查", "标出你写的东西里的错日期、错算数、错名字和错别字"), papers=("你的文档", "从你的 PDF、信件和表格里回答，带页码。文字留在这台电脑上"), agenda=("你的日历", "有什么安排、什么时候有空、你一天的总结。只读"), memory=("记忆", "你让它记住的，还有它学的快捷办法"),
+             pins=("便利贴", "名字、错误或页面出现时，旁边贴一张小纸条"),
+             tweaks=("Windows 别烦人", "关广告和提示、显示文件后缀、旧右键菜单。先问，每项都能改回"),
+             programs=("安装程序", "按名字安装、更新和移除程序。总是先问"),
+             skills=("你的技能", "你点名时，按这台电脑上 Claude Code 和 Codex 的技能干活"),
+             java=("Java 程序", "你要在 Java 程序里做事时，打开 Java 自己的桥。先问"),
+             gaming=("游戏和直播", "它说话时游戏小声点，你直播时不弹窗"),
+             gamefeed=("游戏里的你的数字", "Counter-Strike 2 和 Dota 2 自己的血量、钱和比分"),
+             handover=("你来那一步", "你登录或输验证码时它等着，然后自己继续"))
+PARTS["mailweb"] = "网页邮件和日历", "在浏览器里找、回、清 Gmail 或 Outlook 邮件，加到日历。删除或结束前先问"
+PARTS["meter"] = "用量", "回答你用了多少，你说时设定上限"      # not in the list above: every lane writes there
+PARTS["react"] = "时机刚好", "网页上的东西一出现就按，还能玩 2048"
 
 
-PARTS["digits"] = ("Numbers on buttons", "Say show numbers, then click 14. Grid does it where there are no buttons")
+PARTS["digits"] = ("按钮上的数字", "说显示数字，再点 14。没有按钮的地方用网格")
 
 
 def part(name):
@@ -600,10 +600,10 @@ class Choices:
         """Every brain he could have, as the page shows it."""
         f, out = self.found, []
         usual = lambda id, kind: {r: parts.called(s[r]["model"] if source(s[r]) == id else parts.MODELS[kind][i]) for i, r in enumerate(("brain", "thinker"))}
-        for who, sub in (("claude", "Goes to Anthropic, on your plan"), ("chatgpt", "Goes to OpenAI, on your plan")):
+        for who, sub in (("claude", "发到 Anthropic，走你的套餐"), ("chatgpt", "发到 OpenAI，走你的套餐")):
             if s["brain"]["use"] == who or s["thinker"]["use"] == who or f and f[who] != "missing":
                 how = f and f[who]
-                out.append(dict(id=who, name=f"{accounts.NAMES[who]} plan", about=sub if who != "claude" or not accounts.billed(s) else accounts.BILLED, usual=usual(who, who), fix=accounts.words(who, how)[0] if how in ("out", "key") else ""))
+                out.append(dict(id=who, name=f"{accounts.NAMES[who]} 套餐", about=sub if who != "claude" or not accounts.billed(s) else accounts.BILLED, usual=usual(who, who), fix=accounts.words(who, how)[0] if how in ("out", "key") else ""))
         for address, name in (f["places"] if f else {}).items():
             have, id, u = f[address], "at " + address, urlsplit(address)
             if have is None and id not in self.known and id not in (source(s["brain"]), source(s["thinker"])):
@@ -611,14 +611,14 @@ class Choices:
             mine = self.model(s, id)
             shown = [m for m in have or [] if not m.startswith(OWN)] or have or sorted({m for m in mine.values() if m})
             at = {r: next((m for m in shown if had in (m, copy_of(m), m + ":latest")), (shown or [""])[0]) for r, had in mine.items()}
-            out.append(dict(id=id, name=name or (f"Model server on port {(re.findall(r':([0-9]+)$', u.netloc) or [80])[0]}" if parts.at_home(dict(address=address)) else u.hostname), about=("Stays on this PC" + ", unless that program passes it on" * (not name) if parts.at_home(dict(address=address)) else "Goes to another PC of yours") + ". Models with cloud in their name run at Ollama" * any(parts.cloud(dict(use="local", model=m)) for m in shown), models=shown, model=at,
-                            fix="" if have else "Not running" if have is None else "Has no model yet"))
+            out.append(dict(id=id, name=name or (f"模型服务器，端口 {(re.findall(r':([0-9]+)$', u.netloc) or [80])[0]}" if parts.at_home(dict(address=address)) else u.hostname), about=("留在这台电脑上" + "，除非那个程序再传出去" * (not name) if parts.at_home(dict(address=address)) else "发到你的另一台电脑") + "。名字带 cloud 的模型在 Ollama 运行" * any(parts.cloud(dict(use="local", model=m)) for m in shown), models=shown, model=at,
+                            fix="" if have else "没在运行" if have is None else "还没有模型"))
         for key in dict.fromkeys([*KEYS, *(m["key"] for m in (s["brain"], s["thinker"]) if m["use"] == "api")]):
             there, now = bool(os.environ.get(key)), next((m for m in (s["brain"], s["thinker"]) if m.get("key") == key), None)
             if there or now:
                 goes = parts.goes(self.table("brain", "key " + key, "?") if key in KEYS else now)
-                out.append(dict(id="key " + key, name=KEYS.get(key, (key,))[0], about=f"Goes to {goes}. Costs per use. Key in {key}", types=key != "ANTHROPIC_API_KEY", models=self.lists.get((key, self.at_key(key)), []), model=self.model(s, "key " + key),
-                                fix="" if there else f"No key in {key}", **(dict(usual=usual("key " + key, "anthropic")) if key == "ANTHROPIC_API_KEY" else {})))
+                out.append(dict(id="key " + key, name=KEYS.get(key, (key,))[0], about=f"发到 {goes}。按次收费。密钥在 {key}", types=key != "ANTHROPIC_API_KEY", models=self.lists.get((key, self.at_key(key)), []), model=self.model(s, "key " + key),
+                                fix="" if there else f"{key} 里没密钥", **(dict(usual=usual("key " + key, "anthropic")) if key == "ANTHROPIC_API_KEY" else {})))
         return out
 
     def served(self, s):
@@ -629,8 +629,8 @@ class Choices:
             out[what], here = [], [a.replace("//localhost:", "//127.0.0.1:") for a in named]
             for at in dict.fromkeys(named + [a for a in (*SPEECH, *self.near) if a not in here and (self.offers.get(a) or {}).get(what)]):
                 mine, has = s[what] if s[what].get("address") == at else {}, self.offers.get(at, {})
-                fix = "Not running" if has is None else "" if (has or {}).get(what) is not False else "It runs without a model that hears" if what == "ears" else "It runs without a voice"
-                out[what].append(dict(id="at " + at, name=f"Speech server {nearby.name(at)}", about="Stays on this PC" if parts.at_home(dict(address=at)) else "Your voice goes to that PC, and what it writes down counts as your words, also a yes" if what == "ears" else "What it says goes to that PC",
+                fix = "没在运行" if has is None else "" if (has or {}).get(what) is not False else "它在运行，但没有能听的模型" if what == "ears" else "它在运行，但没有声音"
+                out[what].append(dict(id="at " + at, name=f"语音服务器 {nearby.name(at)}", about="留在这台电脑上" if parts.at_home(dict(address=at)) else "你的声音发到那台电脑，它写下来的算你的话，点头也算" if what == "ears" else "它说的话发到那台电脑",
                                       away=not parts.at_home(dict(address=at)), on=bool(mine) and (s["ears"]["use"] == "server" if what == "ears" else s["voice"]["use"] == "local" and s["voice"].get("engine") == "server"),
                                       fix=fix, models=(has or {}).get(lists, []), one=(has or {}).get(what) is True and not has[lists], model=mine.get("model", ""), **(dict(voices=(has or {}).get("voices", []), speaker=mine.get("speaker", "")) if what == "voice" else {})))
         return out
@@ -670,8 +670,8 @@ class Choices:
                          absent=[SERVERS[a] for a in SERVERS if f and f[a] is None and not any(r["id"] == "at " + a for r in rows)],
                          live=accounts.words("chatgpt", f["chatgpt"])[0] if f.get("chatgpt") in ("out", "key", "missing") else "",
                          card=f.get("card"), speech=self.served(s), engine=s["voice"].get("engine", ""), voice=s["voice"]["use"], name=s["voice"].get("name", ""), voices=f.get("voices") or [], ears=s["ears"]["use"],
-                         hears=[dict(id=n, name=name, about=about, fix="" if have.get(n, True) else f"Put your key in the Windows variable {scribe.KEY}, then start again" if n == "elevenlabs" else "Not on this PC") for n, name, about in EARS],
-                         addons=[dict(id=n, name=part(n)[0], about=part(n)[1], on=n in on, fix="Needs a Claude plan" if n == "workers" and n not in on and not claude else "Name one in data/setup.toml, then start again" if n == "servers" and not s.get("servers") else failed.get(n, "") if n in on else "") for n in ADDONS] +
+                         hears=[dict(id=n, name=name, about=about, fix="" if have.get(n, True) else f"把密钥放进 Windows 变量 {scribe.KEY}，再重新启动" if n == "elevenlabs" else "不在这台电脑上") for n, name, about in EARS],
+                         addons=[dict(id=n, name=part(n)[0], about=part(n)[1], on=n in on, fix="需要 Claude 套餐" if n == "workers" and n not in on and not claude else "在 data/setup.toml 里写一个，再重新启动" if n == "servers" and not s.get("servers") else failed.get(n, "") if n in on else "") for n in ADDONS] +
                                 [dict(id=n, name=n, about=m["about"], on=n in s["addons"].get("extra", []) and not news[n], by=m["author"], may=[extras.MAY[p][0] for p in m["may"]], seal=seals[n],
                                       fix=(news[n] or failed.get(n, "")) if n in s["addons"].get("extra", []) else "") for n, m in others.items()],
                          bad=bad, **more)

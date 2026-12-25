@@ -671,11 +671,11 @@ class Obs:
             port = int(d["port"]) if str(d.get("port") or "").isdecimal() and 0 < int(d["port"]) < 65536 else port
             pc.keep(self.file, json.dumps(dict(port=port, password=password)))
         try:
-            ok, say = True, f"Connected. {len(self.scenes(self.wire())[0])} scenes"
+            ok, say = True, f"已连接。{len(self.scenes(self.wire())[0])} 个场景"
         except Trouble as e:
-            ok, say = False, str(e) if there() or d.get("do") != "key" else "Saved. OBS is not open, so I could not try it yet"
+            ok, say = False, str(e) if there() or d.get("do") != "key" else "已保存。OBS 没开，还没法试"
         self.shut, (port, password) = 0, self.key()
-        self.host.push(t="obs", ok=ok, bad=not ok and d.get("do") == "key" and not say.startswith("Saved"), say=say, port=port, has=bool(password))
+        self.host.push(t="obs", ok=ok, bad=not ok and d.get("do") == "key" and not say.startswith("已保存"), say=say, port=port, has=bool(password))
 
     def stop(self):
         self.halt = True

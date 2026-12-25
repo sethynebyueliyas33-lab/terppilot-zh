@@ -19,31 +19,31 @@ QUIET = 600                 # seconds between two hints
 # What to try in a place. Short commands are checked against the window, everything else goes to the brain.
 BROWSERS = {"chrome.exe", "msedge.exe", "brave.exe", "vivaldi.exe", "opera.exe", "arc.exe"}
 IDEAS = {
-    "youtube": ["play the second video", "search for lofi beats", "go to subscriptions", "what am I looking at?"],
-    "a video": ["what is this video about?", "make it full screen", "turn it down a bit"],
-    "x": ["go to notifications", "search for space news", "sum up what people say here"],
-    "gmail": ["which ones need an answer?", "search for receipts", "go to starred"],
-    "reddit": ["open the first post", "search for home office ideas", "sum up what people say here"],
-    "github": ["go to issues", "go to pull requests", "what is this project for?"],
-    "hacker news": ["tell me the top story", "go to comments", "which of these are about AI?"],
-    "twitch": ["search for chess", "go to following", "what am I looking at?"],
-    "amazon": ["search for desk lamps", "which of these is best?"],
-    "excalidraw": ["draw how a website loads", "draw a birthday mind map"],
-    "discord": ["what did I miss here?", "write hi, but don't send it"],
-    "excel": ["what stands out here?", "explain the formula in this cell"],
-    "word": ["sum this up in two sentences", "type everything I say"],
-    "notepad": ["sum this up in two sentences", "type everything I say"],
-    "visual studio code": ["explain what this code does", "what does this error mean?"],
-    "spotify": ["next song", "turn it down a bit"],
-    "files": ["find my last download", "find my newest screenshot"],
+    "youtube": ["播放第二个视频", "搜 lofi 节拍", "去订阅", "我在看什么？"],
+    "a video": ["这个视频讲什么？", "全屏", "小声一点"],
+    "x": ["去通知", "搜太空新闻", "总结一下这里大家说什么"],
+    "gmail": ["哪些需要回复？", "搜收据", "去星标"],
+    "reddit": ["打开第一篇帖子", "搜居家办公想法", "总结一下这里大家说什么"],
+    "github": ["去议题", "去拉取请求", "这个项目是干什么的？"],
+    "hacker news": ["告诉我头条", "去评论", "哪些是关于 AI 的？"],
+    "twitch": ["搜国际象棋", "去关注", "我在看什么？"],
+    "amazon": ["搜台灯", "这些哪个最好？"],
+    "excalidraw": ["画一下网站怎么加载", "画生日思维导图"],
+    "discord": ["我在这里错过了什么？", "写 hi，但别发送"],
+    "excel": ["这里有什么突出？", "解释这个格子的公式"],
+    "word": ["两句话总结这个", "把我说的都打出来"],
+    "notepad": ["两句话总结这个", "把我说的都打出来"],
+    "visual studio code": ["解释这段代码干什么", "这个错误什么意思？"],
+    "spotify": ["下一首", "小声一点"],
+    "files": ["找我最近下载的", "找我最新的截图"],
 }
 APPS = {"discord.exe": "discord", "excel.exe": "excel", "winword.exe": "word", "notepad.exe": "notepad", "code.exe": "visual studio code", "spotify.exe": "spotify", "explorer.exe": "files"}
-CALLED = {"youtube": "On YouTube", "a video": "With this video", "x": "On X", "github": "On GitHub", "files": "In this folder"}
+CALLED = {"youtube": "在 YouTube 上", "a video": "看这个视频时", "x": "在 X 上", "github": "在 GitHub 上", "files": "在这个文件夹里"}
 # Places that many pages and apps have. Only these names are ever offered from a page, so nothing somebody wrote there can end up in its mouth.
 NAV = ("notifications", "explore", "trending", "subscriptions", "issues", "projects", "docs", "documentation", "pricing", "blog", "news", "gallery", "shop", "products", "contact", "about", "messages", "settings")
 # Works anywhere. Each needs the add-on in front of it.
-ANYWHERE = [("draw", "draw me how a rocket flies"), ("workers", "have an agent compare laptops"), ("system", "put this window on the left"), ("", "set a timer for ten minutes"),
-            ("guide", "show me how to turn on dark mode"), ("agents", "what are my agents doing"), ("habits", "when I say stream mode, open OBS")]
+ANYWHERE = [("draw", "给我画火箭怎么飞"), ("workers", "让智能体比较笔记本电脑"), ("system", "把这个窗口放左边"), ("", "定个十分钟计时器"),
+            ("guide", "教我怎么开深色模式"), ("agents", "我的智能体在干什么"), ("habits", "我说直播模式时，打开 OBS")]
 
 YOU = r"(?: (?:terp|terppilot|terp ?pilot|terp))?"
 HERE = r"(?: (?:for me|here|in here|with (?:this|it)|on this (?:page|site)|in this (?:app|window|program)|right now))"
@@ -126,13 +126,13 @@ class Hello:
     def ideas(self, window):
         """Everything worth trying here, the best first."""
         if window is None:
-            return ["open YouTube"]
+            return ["打开油管"]
         out = [x for x in IDEAS.get(self.place(window), ()) if self.works(x, window)]
         if getattr(window, "snapshot", None) and not window.blind:
-            goes = [f"go to {name}" for name in NAV if self.goes(name, window)]
+            goes = [f"去{name}" for name in NAV if self.goes(name, window)]
             out += [x for x in goes[:2] if x not in out]
         if "draw" in self.host.addons:
-            out.append("what am I looking at?")
+            out.append("我在看什么？")
         return list(dict.fromkeys(out))
 
     def goes(self, name, window):
@@ -149,7 +149,7 @@ class Hello:
         have = self.ideas(window)
         quick = [x for x in have if reflex.shaped(x) or reflex.HUNT.fullmatch(reflex.plain(x))]
         slow = [x for x in have if x not in quick]
-        return [(quick + ["open YouTube"])[0], (slow + ["set a timer for ten minutes"])[0], next(x for x in self.anywhere() if x not in slow[:1])]
+        return [(quick + ["打开油管"])[0], (slow + ["定个十分钟计时器"])[0], next(x for x in self.anywhere() if x not in slow[:1])]
 
     def look(self, read=True):
         """The window in front, or nothing. Before the first call it is not read: which one it is has to do. Nor is an ordinary program ever:
@@ -209,7 +209,7 @@ class Hello:
         if s.turn or s.piece[0] or s.active or s.heard_from and s.ear is None:
             return
         self.greeted = time.time()
-        line = f"Hi, I'm Terp. {self.at(window)}: {self.shown.rstrip('?')}. I do the rest."
+        line = f"你好，我是 Terp。{self.at(window)}：{self.shown.rstrip('？?')}。剩下的我来。"
         self.host.push(t="saying", text=line)
         s.tell("[read] " + line)                    # word for word, and once more if the voice stays silent
 
@@ -223,9 +223,9 @@ class Hello:
         """How a sentence about this window begins: "On YouTube, try", "In Word, try", or just "Try"."""
         place = self.place(window)
         if window is None:
-            return "Try"
-        where = CALLED.get(place) or place and ("On " if place in reflex.HOMES and hasattr(window, "tap") else "In ") + place.title()
-        return (where or ("On this page" if getattr(window, "url", "") else "In this window")) + ", try"
+            return "试试"
+        where = CALLED.get(place) or place and ("在 " + place.title() + " 上" if place in reflex.HOMES and hasattr(window, "tap") else "在 " + place.title() + " 里")
+        return (where or ("在这个页面上" if getattr(window, "url", "") else "在这个窗口里")) + "，试试"
 
     def serve(self, step, window):
         if step["act"] == "skip":
@@ -245,10 +245,10 @@ class Hello:
                 self.given, pool = [], self.anywhere()          # once round
         some = pool[:3]
         self.given += some
-        return f"{self.at(window) if step['act'] == 'ideas' else 'Also try'} {listed(some)} Or say it your way."
+        return f"{self.at(window) if step['act'] == 'ideas' else '也可以试试'} {listed(some)} 或者用你自己的话说。"
 
     def told(self, step):
-        return "No more tips" if step["act"] == "skip" else "Told you what fits here"
+        return "不再提示" if step["act"] == "skip" else "告诉你这里适合什么"
 
     # ---- after each request -----------------------------------------------
     def helped(self, r):
@@ -257,7 +257,7 @@ class Hello:
             return r
         window = self.host.terppilot.window
         have = self.ideas(window) if window is None or getattr(window, "snapshot", None) else []
-        return dict(r, say=f"{r['say'].rstrip()} For example: {have[0].rstrip('?')}. Or ask what I can do.") if have else r
+        return dict(r, say=f"{r['say'].rstrip()} 比如：{have[0].rstrip('？?')}。或者问我能做什么。") if have else r
 
     def noted(self, goal, r):
         steps = r.get("steps") or []
@@ -283,14 +283,14 @@ class Hello:
         """The one thing worth knowing at this moment: (its name, the line), or nothing."""
         s = self.host.s
         if len(self.scrolls) > 2:
-            return "scroll", "Say \u201ckeep scrolling\u201d and it moves until you say stop"
+            return "scroll", "说「继续滚」，它会一直滚到你说停"
         if self.typed > 2 and s.voice.kind != "none":
-            return "talk", "You can say that too: click Talk"
+            return "talk", "那个也可以说：点「说话」"
         last = self.host.terppilot.past.done[-1:]
         if last and time.time() - last[0].at < 15 and last[0].kind in EDITS and last[0].back:
-            return "undo", "Not right? Say \u201cundo that\u201d"
+            return "undo", "不对？说「撤销」"
         if (r.get("total_ms") or 0) > 20000 and "workers" in self.host.addons:
-            return "agent", "Say \u201chave an agent do it\u201d and keep working"
+            return "agent", "说「让智能体去做」，你继续忙"
 
     def whisper(self, name, text):
         s = self.host.s
@@ -313,4 +313,4 @@ class Hello:
 def listed(some):
     """Out loud and on the bar: "go home", "play the second video", or "what is this about?"."""
     some = [f"\u201c{x.rstrip('?')}\u201d" for x in some]
-    return ", ".join(some[:-1]) + f", or {some[-1]}."
+    return "、".join(some[:-1]) + f"，或{some[-1]}。"

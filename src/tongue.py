@@ -108,7 +108,8 @@ class Words:
         d = ALL[of]
         self.says = [(re.compile(re.escape(k).replace(r"\{\}", "(.+?)"), re.S), v) for k, v in sorted(d["says"].items(), key=lambda x: -len(x[0].replace("{}", "")))]
         polite, yes = row(d["please"]), either(d["yes"])
-        self.front, self.back = re.compile(rf"(?:(?:{polite}) )+(?=\S)"), re.compile(rf"(?: (?:{polite}))+$")
+        gap = " ?" if any("\u4e00" <= ch <= "\u9fff" for ch in polite) else " "      # Chinese has no spaces: 帮我打开微信, 打开微信吧
+        self.front, self.back = re.compile(rf"(?:(?:{polite}){gap})+(?=\S)"), re.compile(rf"(?:{gap}(?:{polite}))+$")
         self.yes, self.no = re.compile(rf"(?=(?:.* )?(?:{yes})(?: |$))(?:(?:{row(d['yes'] + d['please'])})(?: |$))+"), re.compile(rf"\b(?:{either(d['no'])})\b")
         self.nay = re.compile(rf"(?:(?:{row(d['no'] + d['stop'] + d['please'] + d.get('sounds', []) + [*CALLS])})(?: |$))+")
         self.sounds = re.compile(rf"^(?:(?:{row(d.get('sounds', []))}) )+")
@@ -432,15 +433,23 @@ def say(text):
     return text
 
 
+ZH_CONTEXT = (" The user speaks fast colloquial Mandarin, often omitting subjects and objects. "
+    "Resolve pronouns and references (这个/那个/它/刚才那个/上面那个) from the screen, the last action and the conversation, not literally. "
+    "Correct homophone and near-sound transcription errors from context (app names, people, places on screen) before acting. "
+    "Tell instructions apart from noise: chatter, self-talk, TV/video audio and other people talking are not commands; only act on what is addressed to you or clearly meant for the computer. "
+    "When he interrupts or changes his mind mid-task (等一下/不是/换成/改成), drop the old plan at once and follow the newest instruction. "
+    "Split compound instructions and start the first complete part without waiting for the rest. Answer briefly in Mandarin.")
+
+
 def note():
     """What the brain is told with a request. Nothing for English, so nothing gets longer there."""
-    return "" if code == "en" else f"\n(The user speaks {ALL[code]['english']}. Write everything meant for them in {ALL[code]['english']}. Names on the screen stay as they are.)"
+    return "" if code == "en" else f"\n(The user speaks {ALL[code]['english']}. Write everything meant for them in {ALL[code]['english']}. Names on the screen stay as they are.)" + (ZH_CONTEXT if code == "zh" else "")
 
 
 def voice():
     """What the live voice is told."""
     return f"The user speaks {'English' if code == 'en' else ALL[code]['english']} with you, so speak that too, whatever language you are given something in." + (
-        "" if code == "en" else f" A question before something risky you ask word for word, up to its last words \"{next(iter(ALL[code]['go']))}\".")
+        "" if code == "en" else f" A question before something risky you ask word for word, up to its last words \"{next(iter(ALL[code]['go']))}\".") + (ZH_CONTEXT if code == "zh" else "")
 
 
 # ---- what waits for a yes --------------------------------------------------

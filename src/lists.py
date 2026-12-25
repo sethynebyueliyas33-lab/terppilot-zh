@@ -542,7 +542,7 @@ class Lists:
         out = []
         for n in self.names():
             try:
-                out.append(dict(name=n, title="Notes" if n == NOTES else cap(n), items=self.items(n)))
+                out.append(dict(name=n, title={"notes":"笔记","shopping":"购物","to-do":"待办"}.get(n, cap(n)), items=self.items(n)))
             except Trouble:
                 continue                        # one that is locked just now must not make a change to another look as if it had failed
         self.host.push(t="lists", do="list", lists=out)

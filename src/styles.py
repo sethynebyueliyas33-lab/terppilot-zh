@@ -25,9 +25,9 @@ import words
 from native import c, k
 from pc import Trouble
 
-KINDS = dict(plain="as you say it", chat="no full stop at the end", casual="small letters, no full stop at the end", mail="the greeting and the closing on lines of their own",
-             search="no capital and no full stop", code="no capital at the start, no full stop at the end")
-GROUPS = dict(chat=("Chats", ("plain", "chat", "casual")), mail=("Mail", ("plain", "mail")), search=("Search boxes", ("plain", "search")), code=("Code editors", ("plain", "code")))
+KINDS = dict(plain="照你说的", chat="结尾不加句号", casual="小写字母，结尾不加句号", mail="称呼和落款单独成行",
+             search="不大写，不加句号", code="开头不大写，结尾不加句号")
+GROUPS = dict(chat=("聊天", ("plain", "chat", "casual")), mail=("邮件", ("plain", "mail")), search=("搜索框", ("plain", "search")), code=("代码编辑器", ("plain", "code")))
 flat = lambda name: " ".join(re.sub(r"[-_.\s]+", " ", re.sub(r"(?i)\.exe$", "", str(name or ""))).casefold().split())        # "ms-teams.exe" is "ms teams", and Notepad++ is not Notepad
 # What is known from the start: what he calls it, then its programs and sites.
 KNOWN = [(kind, name, {x if "." in x else flat(x) for x in also.split(", ")}) for kind, lines in dict(

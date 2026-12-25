@@ -91,7 +91,7 @@ function place() {
   if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) return p
   const d = q && all.find(d => d.id === q.screen) || screen.getPrimaryDisplay(), a = d.workArea
   if (q && [q.x, q.up].every(Number.isFinite)) return { x: a.x + a.width * q.x, y: q.up < 0 ? a.y - q.up : a.y + a.height - q.up }
-  return { x: a.x + a.width / 2, y: a.y + a.height - ABOVE }
+  return { x: a.x + a.width / 2, y: a.y + ABOVE + box.h }   // default: top centre, dynamic-island style
 }
 /* the same place in words that hold on any screen: how far across, and how far up from the bottom (or, below zero, down from the top) */
 function corner(p) {
@@ -278,10 +278,10 @@ function openPanel(page = '') {
 /* ---- tray ---- */
 function menu() {
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open', click: () => openPanel() },
-    { label: 'Mute', type: 'checkbox', checked: muted, click: () => { capsule && capsule.webContents.send('shell', { do: 'mute' }); say({ t: 'shell tray', do: 'mute' }) } },
+    { label: '打开', click: () => openPanel() },
+    { label: '静音', type: 'checkbox', checked: muted, click: () => { capsule && capsule.webContents.send('shell', { do: 'mute' }); say({ t: 'shell tray', do: 'mute' }) } },
     { type: 'separator' },
-    { label: 'Quit', click: () => leave('tray') }]))
+    { label: '退出', click: () => leave('tray') }]))
 }
 function openTray() {
   tray = new Tray(nativeImage.createFromPath(ICON)); tray.setToolTip('TerpPilot')

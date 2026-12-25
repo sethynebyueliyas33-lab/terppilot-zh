@@ -52,8 +52,8 @@ def billed(setup=None):
     return bool(have.get("ANTHROPIC_API_KEY")) and (have.get("ANTHROPIC_BASE_URL") or "api.anthropic.com").split("//", 1)[-1].startswith("api.anthropic.com") and bool("claude" in used(s) or parts.addons(["workers"], s) and not chosen)
 
 
-BILLED = "Claude is billed to your API key, not to your plan"
-HOW = "Windows has a key in ANTHROPIC_API_KEY, and Claude Code takes that first. To use your plan, delete that variable (search Windows for 'environment variables') and start me again"
+BILLED = "Claude 走你的 API 密钥计费，不走套餐"
+HOW = "Windows 里 ANTHROPIC_API_KEY 有密钥，Claude Code 会先用它。想用套餐，删掉那个变量（在 Windows 里搜「环境变量」），再重新启动我"
 
 
 def state(who):
@@ -92,8 +92,8 @@ def words(who, how):
     if how == "missing":
         return f"{PROGRAMS[who]} is missing", "Run install.cmd again, then start me", False
     if how == "key":
-        return f"Sign in with {NAMES[who]}", "Codex has an API key now, which costs per use", True
-    return f"Sign in to {NAMES[who]}", "Once, in its own window. Then I start", True
+        return f"用 {NAMES[who]} 登录", "Codex 现在有 API 密钥，按次收费", True
+    return f"登录 {NAMES[who]}", "在它自己的窗口里登一次。然后我启动", True
 
 
 def login(who):

@@ -1119,12 +1119,19 @@ class TerpPilot:
             self.emit("note", text=f"marked: {e!r}"[:200])
         return "\n" + "\n".join(out) if out else ""
 
-    def touch(self, row, **how):
-        """Outline what is about to be pressed, so he sees it happen."""
+    def touch(self, row, window=None, **how):
+        """Outline what is about to be pressed, and glide the blue agent cursor to it, so he sees it happen.
+        A pure accessibility click only snaps the cursor with a brief pulse, so move it first (window scope:
+        the overlay only, never his real mouse) and give the glide a moment before the press lands."""
         try:
             if len((row or {}).get("at") or ()) == 4:
                 self.host.draw.touch(row["at"], **how)
-        except Exception:           # looks only: a press never waits for it and never fails on it
+                if window is not None:
+                    x0, y0, x1, y1 = row["at"]
+                    self.hands.call("move_cursor", x=(x0 + x1) / 2, y=(y0 + y1) / 2,
+                                    target=dict(kind="window", **window.at))
+                    time.sleep(0.35)
+        except Exception:           # looks only: a press never fails on it
             pass
 
     # ---- hands ------------------------------------------------------------
@@ -1299,7 +1306,7 @@ class TerpPilot:
                 raise Stop(f"not done, because now {json.dumps(chosen, ensure_ascii=False)} is selected and it was about {json.dumps(meant[1], ensure_ascii=False)}. Select the right one first")
             t = time.perf_counter()
             self.emit("hold", what=what, selected=chosen)
-            self.touch(row if painted else window.rows.get(step.get("id")), tone="amber", hold=True)
+            self.touch(row if painted else window.rows.get(step.get("id")), window, tone="amber", hold=True)
             told = self.beside(step, window, what)
             self.card = dict(told, **(dict(again="yes") if anew else {}), **(dict(line=of[0]) if of else {})) if told else told
             try:
@@ -1358,7 +1365,7 @@ class TerpPilot:
         press = proof.Press(step, name or step.get("keys") or step.get("target") or " > ".join(step.get("path", ())), window, self.steps) if \
             do in ("key", "menu", "point") or do == "click" and row["role"] not in (("Edit",) if painted else ("Edit", "Text", "ComboBox")) else None
         if do in ("click", "set") or painted:
-            self.touch(window.rows.get(step.get("id")) or row)
+            self.touch(window.rows.get(step.get("id")) or row, window)
         held.let_go(window.at["window_id"])         # a key that stays down would go on into whatever this opens
         begun, stir, slid = time.perf_counter(), getattr(window, "stir", int), None
         stir()

@@ -180,14 +180,14 @@ def served(s):
 def goes(m):
     """Who gets to see what this model is asked. Nothing if it runs on this PC."""
     if cloud(m):
-        return "Ollama's cloud"
+        return "Ollama 云端"
     if m["use"] == "local":
-        return "" if at_home(m) else f"another PC of yours, {urlsplit(m['address']).hostname}"
+        return "" if at_home(m) else f"你另一台电脑 {urlsplit(m['address']).hostname}"
     if m["use"] == "claude" or m.get("maker") == "anthropic":
         return "Anthropic"
     host = urlsplit(m.get("address", "")).hostname or "api.openai.com"
-    return {"api.openai.com": "OpenAI", "openrouter.ai": "OpenRouter (openrouter.ai), and through it to whoever runs the model",
-            "api.aimlapi.com": "AI/ML API (aimlapi.com), and through it to whoever runs the model"}.get(host, host)
+    return {"api.openai.com": "OpenAI", "openrouter.ai": "OpenRouter（openrouter.ai），再经它到运行模型的人",
+            "api.aimlapi.com": "AI/ML API（aimlapi.com），再经它到运行模型的人"}.get(host, host)
 
 
 def leaves(setup=None):
@@ -195,21 +195,21 @@ def leaves(setup=None):
     s = setup or now()
     to, live = list(dict.fromkeys(x for x in (goes(s["brain"]), goes(s["thinker"])) if x)), s["voice"]["use"] == "chatgpt"
     if "Anthropic" not in to and "workers" in addons(["workers"], s):
-        to.append("Anthropic, for your background agents")
-    sky = " If you ask for the weather, the town goes to Open-Meteo.com." if addons(["weather"], s) else ""
+        to.append("Anthropic，给你的后台智能体")
+    sky = "你问天气时，城镇名会发到 Open-Meteo.com。" if addons(["weather"], s) else ""
     other = s["addons"].get("extra", [])
-    theirs = f" What somebody else's add-on sends is up to its author: {', '.join(other)}." if other else ""
+    theirs = f"别人插件发什么由作者决定：{'、'.join(other)}。" if other else ""
     ran = list(s.get("servers") or {}) if "servers" in addons(["servers"], s) else []
-    theirs += f" A server you connected gets what you have it look up or do, and what it sends on is up to its maker: {', '.join(ran)}." if ran else ""
+    theirs += f"你连的服务器会拿到你让它查或做的事，它再发给谁由作者决定：{'、'.join(ran)}。" if ran else ""
     other, far = other or ran, served(s)
     if not to and not live and not any(far.values()):
-        return ("TerpPilot sends nothing you say, and nothing in your windows, out of this PC." if other else "Nothing you say, and nothing in your windows, leaves this PC.") + " Websites you open and messages you send still do." + sky + theirs
-    asked = "What you ask, the text or a picture of the window it is about, passages of your own documents when you ask about those, which windows are open, and what Terp remembers about you go to " + " and to ".join(to) + "." if to else "Planning and thinking stay on this PC."
-    mine = "What you dictate" if s["voice"]["use"] == "none" else "Your voice"
-    hears = f" In a call your voice goes to ElevenLabs{', as well' if live else ''}, with up to a hundred short names from the window in front." if s.get("ears", {}).get("use") == "elevenlabs" else \
-        f" {mine} goes to your speech server, {far['ears']}{', as well' if live else ''}." if far["ears"] else " Your voice stays on this PC." if s["voice"]["use"] == "local" else ""
-    says = f" What it says aloud goes to {'that server' if far['voice'] == far['ears'] else 'your speech server, ' + far['voice']}, to be spoken." if far["voice"] else ""
-    return asked + (" During a call your voice goes to OpenAI, live from your microphone, with the title of the window in front, what Terp remembers about you and what it answers." if live else "") + hears + says + sky + theirs
+        return ("TerpPilot 不会把你说的话、窗口里的东西发到这台电脑外。" if other else "你说的话、窗口里的东西，都不会离开这台电脑。") + "你打开的网站和发出的消息照常。" + sky + theirs
+    asked = "你问的、相关窗口的文字或图片、你问到时你文档的段落、开着哪些窗口、Terp 记的关于你的事，会发到 " + " 和 ".join(to) + "。" if to else "规划和思考都留在这台电脑上。"
+    mine = "你听写的内容" if s["voice"]["use"] == "none" else "你的声音"
+    hears = f"通话时你的声音会发到 ElevenLabs{'（也发）' if live else '' }，连同前面窗口里最多一百个短名字。" if s.get("ears", {}).get("use") == "elevenlabs" else \
+        f"{mine}会发到你的语音服务器 {far['ears']}{'（也发）' if live else ''}。" if far["ears"] else "你的声音留在这台电脑上。" if s["voice"]["use"] == "local" else ""
+    says = f"它念出来的话会发到{'那台服务器' if far['voice'] == far['ears'] else '你的语音服务器 ' + far['voice']}去念。" if far["voice"] else ""
+    return asked + ("通话时你的声音从麦克风实时发到 OpenAI，连同前面窗口的标题、Terp 记的关于你的事和它的回答。" if live else "") + hears + says + sky + theirs
 
 
 def told(setup=None, whose="your"):
@@ -217,13 +217,13 @@ def told(setup=None, whose="your"):
     s = setup or now()
 
     def one(m):
-        where = dict(claude=f"on {whose} Claude plan", chatgpt=f"on {whose} ChatGPT plan", api=f"with {whose} own key").get(m["use"]) or (
-            "in Ollama's cloud" if cloud(m) else f"on {whose} own PC" if at_home(m) else f"on {whose} own network")
-        return f"{called(m['model'])}, {where}"
-    server = lambda m: f"{whose} speech server, {'on this PC' if at_home(m) else 'on another PC'}" + (f": {m['model']}" if m.get("model") else "")
+        where = dict(claude="走你的 Claude 套餐" if whose=="your" else "走他的 Claude 套餐", chatgpt="走你的 ChatGPT 套餐" if whose=="your" else "走他的 ChatGPT 套餐", api="用你自己的密钥" if whose=="your" else "用他自己的密钥").get(m["use"]) or (
+            "在 Ollama 云端" if cloud(m) else "在你的电脑上" if at_home(m) and whose=="your" else "在他的电脑上" if at_home(m) else "在你的网络里" if whose=="your" else "在他的网络里")
+        return f"{called(m['model'])}，{where}"
+    server = lambda m: f"{'你的' if whose=='your' else '他的'}语音服务器，{'在这台电脑上' if at_home(m) else '在另一台电脑上'}" + (f"：{m['model']}" if m.get("model") else "")
     return dict(brain=one(s["brain"]), thinker=one(s["thinker"]),
-                voice=dict(chatgpt=f"ChatGPT live voice, on {whose} plan", local=server(s["voice"]) if s["voice"].get("engine") == "server" else f"speech on {whose} own PC", none="off, typing only")[s["voice"]["use"]],
-                ears=server(s["ears"]) if s["ears"]["use"] == "server" else dict(auto="the best this PC can run", elevenlabs=f"ElevenLabs Scribe v3 Live, with {whose} own key", large="the large model", small="the small model", tiny="the smallest model", off="off")[s["ears"]["use"]])
+                voice=dict(chatgpt="ChatGPT 实时语音，走你的套餐" if whose=="your" else "ChatGPT 实时语音，走他的套餐", local=server(s["voice"]) if s["voice"].get("engine") == "server" else ("声音在你的电脑上" if whose=="your" else "声音在他的电脑上"), none="关，只能打字")[s["voice"]["use"]],
+                ears=server(s["ears"]) if s["ears"]["use"] == "server" else dict(auto="这台电脑能跑的最好", elevenlabs="ElevenLabs Scribe v3 Live，用你自己的密钥" if whose=="your" else "ElevenLabs Scribe v3 Live，用他自己的密钥", large="大模型", small="小模型", tiny="最小模型", off="关")[s["ears"]["use"]])
 
 
 def about(setup=None):

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>TerpPilot</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><title>TerpPilot</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- What this bar is for: to know at a glance that he is heard and what is being done, while his eyes are on something else. It lies over games, videos and his stream,
      so it is one dark pill of a few steady sizes, two lines of words at most, and nothing on it blinks. Boldest: the words. Lime = on or working, amber = needs him,
      grey = stopped. Buttons come only when the mouse does. What his agents wrote waits behind one dot until he wants it. -->
@@ -24,8 +24,8 @@ button{cursor:default;transition:background .12s,color .12s,transform .12s}butto
 #row{grid-area:row;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px 0 16px}
 .acts #row{padding-right:10px}
 #mark{flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;gap:var(--gap,2.5px);contain:strict}
-#mark i{flex:none;width:var(--bar,3px);height:var(--bar,3px);border-radius:2px;background:var(--lime)}
-.off #mark i,.stopped #mark i{background:var(--off)}.waits #mark i{background:var(--lime)}.ask #mark i,.yours #mark i{background:var(--amber)}.broken #mark i{background:var(--red)}
+#mark i{flex:none;width:var(--bar,3px);height:var(--bar,3px);border-radius:2px;background:linear-gradient(180deg,#7cc4ff,#2f7bff)}
+.off #mark i,.stopped #mark i{background:var(--off)}.waits #mark i{background:#4da3ff}.ask #mark i,.yours #mark i{background:var(--amber)}.broken #mark i{background:var(--red)}
 #mark svg{display:none;color:var(--dim)}.muted #mark i{display:none}.muted #mark svg{display:block}
 #words{flex:1;min-width:0}
 #line div{white-space:pre;overflow:hidden}
@@ -111,31 +111,31 @@ input::placeholder,textarea::placeholder{color:var(--dim)}
 </style></head>
 <body class="off">
 <div id="stage">
- <section id="card" data-solid hidden role="dialog" aria-label="Your agents">
-  <header><div id="tabs"></div><button class="icon" id="shut" aria-label="Close" title="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8"/></svg></button></header>
+ <section id="card" data-solid hidden role="dialog" aria-label="你的智能体">
+  <header><div id="tabs"></div><button class="icon" id="shut" aria-label="关闭" title="关闭"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8"/></svg></button></header>
   <div id="meta"><span id="when"></span><button id="open"></button></div>
   <div id="talk" tabindex="-1"></div>
-  <form id="reply"><input id="back" maxlength="4000" autocomplete="off" spellcheck="false"><button id="go" aria-label="Send" title="Send" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14V4M4.8 8.2 9 4l4.2 4.2"/></svg></button></form>
+  <form id="reply"><input id="back" maxlength="4000" autocomplete="off" spellcheck="false"><button id="go" aria-label="发送" title="发送" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14V4M4.8 8.2 9 4l4.2 4.2"/></svg></button></form>
  </section>
  <div id="chips"></div>
  <div id="wrap">
   <section id="cap" data-solid data-drag role="group" aria-label="TerpPilot">
    <div id="tools" hidden>
-    <button class="icon" id="write" aria-label="Type instead" title="Type instead" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="4.2" width="14.4" height="9.6" rx="2.4"/><path d="M5 7.3h.01M8 7.3h.01M11 7.3h.01M13.6 7.3h.01M5.6 10.7h6.8"/></svg></button>
-    <button class="icon" id="book" aria-label="History, agents and settings" title="History, agents and settings"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h7"/></svg></button>
-    <button class="icon" id="mute" aria-label="Mute" title="Mute" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="1.9" width="4.8" height="8.6" rx="2.4"/><path d="M3.8 8.6a5.2 5.2 0 0 0 10.4 0M9 13.8v2.4"/><path id="slash" d="M2.6 2.6l12.8 12.8" visibility="hidden"/></svg></button>
-    <button id="end">End</button>
+    <button class="icon" id="write" aria-label="改打字" title="改打字" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="4.2" width="14.4" height="9.6" rx="2.4"/><path d="M5 7.3h.01M8 7.3h.01M11 7.3h.01M13.6 7.3h.01M5.6 10.7h6.8"/></svg></button>
+    <button class="icon" id="book" aria-label="历史、智能体和设置" title="历史、智能体和设置"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h7"/></svg></button>
+    <button class="icon" id="mute" aria-label="静音" title="静音" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="1.9" width="4.8" height="8.6" rx="2.4"/><path d="M3.8 8.6a5.2 5.2 0 0 0 10.4 0M9 13.8v2.4"/><path id="slash" d="M2.6 2.6l12.8 12.8" visibility="hidden"/></svg></button>
+    <button id="end">结束</button>
    </div>
    <div id="told" data-still hidden aria-live="polite"><p></p><p></p></div>
    <div id="row">
     <div id="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="1.9" width="4.8" height="8.6" rx="2.4"/><path d="M3.8 8.6a5.2 5.2 0 0 0 10.4 0M9 13.8v2.4"/><path d="M2.6 2.6l12.8 12.8"/></svg></div>
     <div id="words"><div id="line"></div><div id="sub"></div></div>
-    <form id="type" data-still hidden><textarea id="box" rows="1" maxlength="4000" autocomplete="off" spellcheck="false" placeholder="Tell Terp what to do" aria-label="Tell Terp what to do"></textarea></form>
+    <form id="type" data-still hidden><textarea id="box" rows="1" maxlength="4000" autocomplete="off" spellcheck="false" placeholder="告诉 Terp 要做什么" aria-label="告诉 Terp 要做什么"></textarea></form>
     <span id="time"></span>
    </div>
-   <button id="main" disabled>Talk</button>
-   <div id="ask" data-still hidden tabindex="-1" role="alertdialog" aria-labelledby="line" aria-describedby="sub item"><p id="item"></p><div id="pick"><button id="no" aria-keyshortcuts="Alt+N">No, leave it<kbd>Alt + N</kbd></button><button id="yes" aria-keyshortcuts="Alt+Y">Yes, do it<kbd>Alt + Y</kbd></button></div></div>
-   <div id="rang" data-still hidden role="alertdialog" aria-labelledby="bell"><p id="bell"></p><div><button id="later">Snooze 10 min</button><button id="okay">Okay</button></div></div>
+   <button id="main" disabled>说话</button>
+   <div id="ask" data-still hidden tabindex="-1" role="alertdialog" aria-labelledby="line" aria-describedby="sub item"><p id="item"></p><div id="pick"><button id="no" aria-keyshortcuts="Alt+N">不，算了<kbd>Alt + N</kbd></button><button id="yes" aria-keyshortcuts="Alt+Y">是，就这样做<kbd>Alt + Y</kbd></button></div></div>
+   <div id="rang" data-still hidden role="alertdialog" aria-labelledby="bell"><p id="bell"></p><div><button id="later">推迟 10 分钟</button><button id="okay">好</button></div></div>
   </section>
   <button id="dot" data-solid hidden><i></i></button>
  </div>
@@ -150,13 +150,13 @@ const cut=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'\u2026':s,cap=s=>s.charAt(
 /* ---- what it shows ------------------------------------------------------------------------------------------------- */
 const live=()=>!!pc&&mood!=='calling';
 /* The first three things to say, one at a time, until each kind of thing worked once. After that this bar never explains itself again. */
-const LESSONS=3;let learned=LESSONS,trying='open YouTube',done=false;      // what it is comes from hello.py, which looks at the window in front
-const tip=()=>learned<LESSONS?'Try \u201c'+trying+'\u201d':'';
+const LESSONS=3;let learned=LESSONS,trying='打开油管',done=false;      // what it is comes from hello.py, which looks at the window in front
+const tip=()=>learned<LESSONS?'试试 \u201c'+trying+'\u201d':'';
 let yours='';       // what only he can do; it stays until it is done
 /* What stands there while nothing goes on. With the microphone open for his start phrase it says so, all the time. */
-const calm=()=>waiting&&!pc?muted?'Muted':'Say \u201c'+phrase+'\u201d':'Terp',resting=()=>text[0]==='Terp'||!!calmed&&text[0]===calmed;let calmed='';
-function rest(){calmed=calm();if(fix)return;if(yours)return say(yours,'','it');if(done){done=false;return say('That\u2019s it. Ask \u201cwhat can you do?\u201d anywhere.','','it')}const t=tip();if(!t)say(live()?'':calmed,'','quiet');else say(t,live()?'':waiting&&!muted?'Say \u201c'+phrase+'\u201d, then that':how==='none'?writeKey?'Press '+writeKey+' and write it':'Click Type and write it':keyName?'Press '+keyName+', then say it':'Click Talk, then say it','tip')}
-let text=['Waking up',''],kind='quiet',time='',width=0,next=null;     // kind: you = his words, it = its own, quiet = in passing
+const calm=()=>waiting&&!pc?muted?'已静音':'说「'+phrase+'」':'Terp',resting=()=>text[0]==='Terp'||!!calmed&&text[0]===calmed;let calmed='';
+function rest(){calmed=calm();if(fix)return;if(yours)return say(yours,'','it');if(done){done=false;return say('好了。随时问「你能做什么」。','','it')}const t=tip();if(!t)say(live()?'':calmed,'','quiet');else say(t,live()?'':waiting&&!muted?'说「'+phrase+'」，然后下令':how==='none'?writeKey?'按 '+writeKey+' 写下来':'点「打字」写下来':keyName?'按 '+keyName+'，然后说':'点「说话」，然后说','tip')}
+let text=['唤醒中',''],kind='quiet',time='',width=0,next=null;     // kind: you = his words, it = its own, quiet = in passing
 function say(line,sub='',as='',took='',partly){if(holding){next=[line,sub,as,took];return paint()}         // the question stays word for word until it is answered; what happened meanwhile comes after it
  text=[line,sub];kind=as;time=took;last=now();part=!!partly;paint();clearTimeout(reading);if(as==='it'&&!part)read();else reading=setTimeout(read,A.mode&&busy&&!as?1500:350)}     // beside a reader a step is worth a word only when it takes long
 /* For a screen reader: what is shown, once it stands still. Not his own words, not what the voice says aloud, not the question (that is a dialog of its own). */
@@ -172,17 +172,17 @@ function hear(){if(mic)mic.getAudioTracks()[0].enabled=!muted&&!A.shut;if(pc&&pc
 const STEPS=[208,264,320,380],WORDS=380;
 function paint(){
  const state=holding?'ask':flash==='stopped'?'stopped':busy?'working':way==='hold'?'stopped':mood==='broken'&&!fix?'broken':yours?'yours':live()||own||catching?'on':'off';
- const idle=live()&&!busy&&!holding&&way!=='hold'&&!text[0]&&!typing,awaits=waiting&&!pc&&!muted,tiny=(idle||full&&awaits&&(resting()||kind==='tip')&&!busy&&!holding&&!typing)&&!over&&!ringer,main=!holding&&!tiny&&(!!busy||!!yours||!live()&&(mood!=='broken'||!!fix||cure)||typing),line=text[0]||(keyed&&muted&&keyName?'Hold '+keyName+' to talk':muted?'Muted':'Listening');
+ const idle=live()&&!busy&&!holding&&way!=='hold'&&!text[0]&&!typing,awaits=waiting&&!pc&&!muted,tiny=(idle||full&&awaits&&(resting()||kind==='tip')&&!busy&&!holding&&!typing)&&!over&&!ringer,main=!holding&&!tiny&&(!!busy||!!yours||!live()&&(mood!=='broken'||!!fix||cure)||typing),line=text[0]||(keyed&&muted&&keyName?'按住 '+keyName+' 说话':muted?'已静音':'正在聆听');
  const spoken=kind==='you'||kind==='it',tools=over&&!holding,rings=!!ringer&&!holding,inline=tools&&!rings&&!typing&&!spoken&&!busy&&!text[1]&&wide(line,15)<130;
  /* at rest and without a call it has no business over a film or a game: gone until the key, or until there is something to tell */
  const away=full&&!awaits&&!yours&&!ringer&&!live()&&!own&&!busy&&!holding&&!typing&&!cur&&!inked&&!hears.text&&mood!=='calling'&&(kind==='quiet'||kind==='tip'||mood==='broken');$('wrap').hidden=$('chips').hidden=away;
  if(inked&&!holding){wipe.classList.toggle('left',screenX+innerWidth/2+310>screen.availLeft+screen.availWidth);wipe.isConnected||(window.shell?$('wrap').append(wipe):$('chips').prepend(wipe))}else wipe.remove();
  if(!hears.text)ears.remove();else if(!ears.isConnected)$('chips').prepend(ears);
  const swap=inline&&!live()&&resting();        // resting: the two buttons take the place of the name, so Talk stays under the mouse that is on its way to it
- $('cap').ariaLabel='TerpPilot, '+(muted?'muted':{ask:'needs your yes or no',yours:'waits for you',working:'working',stopped:way==='hold'?'on hold':'stopped',broken:'not running',on:own?'dictating':'listening',off:awaits?'waiting for '+phrase:'no call'}[state]);
+ $('cap').ariaLabel='TerpPilot，'+(muted?'已静音':{ask:'需要你点头或摇头',yours:'等你处理',working:'工作中',stopped:way==='hold'?'暂停中':'已停下',broken:'没在运行',on:own?'听写中':'聆听中',off:awaits?'等你说 '+phrase:'没在通话'}[state]);
  B.className=[state,awaits&&'waits',tools&&'near',(kind==='quiet'||idle)&&'quiet',muted&&'muted',tiny&&'tiny',main&&'acts',typing&&!busy&&'typed',rings&&'rings',inline&&'inline',keys&&'keys',mood==='broken'&&'why',holding&&big&&'big'].filter(Boolean).join(' ');
  $('tools').hidden=!tools;$('mute').hidden=$('end').hidden=!live();$('ask').hidden=!holding;$('rang').hidden=!rings;$('type').hidden=!typing||holding;$('words').hidden=typing&&!holding||swap;$('write').setAttribute('aria-pressed',typing);
- const m=$('main');m.hidden=!main;m.textContent=busy?'Stop':typing&&ready?'Send':yours?'Stop':own?'Done':fix?'Sign in':cure?'Settings':how==='none'?'Type':'Talk';m.disabled=!fix&&!cure&&!own&&!live()&&!busy&&!yours&&(!ready||mood==='calling');
+ const m=$('main');m.hidden=!main;m.textContent=busy?'停下':typing&&ready?'发送':yours?'停下':own?'完成':fix?'登录':cure?'设置':how==='none'?'打字':'说话';m.disabled=!fix&&!cure&&!own&&!live()&&!busy&&!yours&&(!ready||mood==='calling');
  $('time').textContent=typing||holding?'':time;$('sub').textContent=text[1];
  const beside=16+26+12+(main?m.offsetWidth+20:20)+($('time').textContent?$('time').offsetWidth+12:0),px=holding&&big?17:15,need=Math.max(wide(line,px),wide(text[1],13))+beside+(inline&&!swap?$('tools').offsetWidth:0);
  let w=tiny?58:holding||rings||typing||busy||spoken&&(live()||need>320)?WORDS:STEPS.find(s=>s>=need)||WORDS;
@@ -197,12 +197,12 @@ function paint(){
   some.forEach((s,i)=>{const d=box.childNodes[i]||box.appendChild(document.createElement('div'));if(d.textContent!==s)d.textContent=s})}
  more();grow();fit()}
 /* Something is drawn on his screen. The way to put it away stands beside the bar: in it, the bar would open up under the mouse that is on its way; over it, it would lie on the drawing. Only the drawing goes, work goes on. */
-let inked=false,wiping=0;const wipe=document.createElement('button');wipe.id='wipe';wipe.className='chip';wipe.dataset.solid='';wipe.textContent='Clear drawing';
+let inked=false,wiping=0;const wipe=document.createElement('button');wipe.id='wipe';wipe.className='chip';wipe.dataset.solid='';wipe.textContent='清掉涂画';
 wipe.onclick=()=>{send({t:'draw clear'});ink(false)};
 /* It listens to what this PC plays, because he asked for that. As long as it does, this stands over the bar, also over a film; a click ends it. */
-const hears={text:''},ears=document.createElement('button');ears.id='ears';ears.className='chip';ears.dataset.solid='';ears.append(Object.assign(document.createElement('i'),{className:'state replied'}),document.createElement('span'),document.createElement('em'));ears.lastChild.textContent='Stop';
+const hears={text:''},ears=document.createElement('button');ears.id='ears';ears.className='chip';ears.dataset.solid='';ears.append(Object.assign(document.createElement('i'),{className:'state replied'}),document.createElement('span'),document.createElement('em'));ears.lastChild.textContent='停下';
 ears.onclick=()=>send({t:'hears',do:'stop'});
-function listens(t){hears.text=t;ears.children[1].textContent=t;ears.title=ears.ariaLabel=t+'. Click to stop';paint()}
+function listens(t){hears.text=t;ears.children[1].textContent=t;ears.title=ears.ariaLabel=t+'。点一下停下。';paint()}
 function ink(on){clearTimeout(wiping);if(inked!==on){inked=on;paint()}}
 /* While he types: the work that is going on, or else the last answer, until it is old */
 function above(){const fresh=answer&&now()-answer.at<120000,[a,b]=!typing||holding?[]:!ready?text[1]?text:['',text[0]]:busy?[wanted===text[0]?'':wanted,text[0]]:fresh?[answer.ask,answer.text]:[],box=$('told');
@@ -241,62 +241,62 @@ function heard(m){const t=m.text||'';if(t.length<turn-12)from=0;else if(now()-sp
  const fresh=unsaid(t.slice(from)).replace(/^[\s.,;:!?\u2026-]+/,'');if(m.final)from=turn=0;if(fresh&&!holding&&!busy)say(fresh,'','you')}
 /* ---- messages from the program ------------------------------------------------------------------------------------- */
 function connect(){ws=new WebSocket(`ws://127.0.0.1:${location.port}/live?k=${encodeURIComponent(key)}`);ws.onopen=()=>{told='';fit();send({t:'draw bar'})};ws.onmessage=e=>on(JSON.parse(e.data));
- ws.onclose=()=>{ringer=null;replay({stop:1});hears.text='';hang();ready=inked=false;fix=cure='';mood='broken';say('TerpPilot stopped','Open it again from its shortcut')}}
+ ws.onclose=()=>{ringer=null;replay({stop:1});hears.text='';hang();ready=inked=false;fix=cure='';mood='broken';say('TerpPilot 已停下','从快捷方式重新打开')}}
 function on(m){switch(m.t){
- case'warming':mood='warming';say(m.local?'Loading your model':'Waking up',m.local?'The first time takes longest':'','quiet');break;
+ case'warming':mood='warming';say(m.local?'正在加载模型':'唤醒中',m.local?'第一次最慢':'','quiet');break;
  case'ready':ready=true;how=m.voice||'';learned=m.learned??LESSONS;fix=cure='';mood='idle';rest();arm();break;
- case'key':keyName=m.name||'';writeKey=m.write||'';$('main').title=keyName;$('write').title='Type instead'+(writeKey?' ('+writeKey+')':'');if(kind==='tip'&&!live())rest();break;
- case'tip':trying=m.text;if(kind==='tip')rest();break;
+ case'key':keyName=m.name||'';writeKey=m.write||'';$('main').title=keyName;$('write').title='改打字'+(writeKey?' ('+writeKey+')':'');if(kind==='tip'&&!live())rest();break;
+ case'tip':trying=({'what am I looking at?':'我在看什么','open YouTube':'打开油管','set a timer for ten minutes':'定个十分钟计时器'}[m.text]||m.text);if(kind==='tip')rest();break;
  case'learned':done=learned===LESSONS-1&&m.n===LESSONS;learned=m.n;if(kind==='tip')rest();break;        // what was just done is shown first; whoever skips the tips gets no more of them
- case'broken':ready=false;mood='broken';fix=m.fix||'';cure=fix?'':m.page||'settings/brain';say(m.waiting?m.head||'Waiting for the internet':'Could not start',cut(m.why,300));break;
+ case'broken':ready=false;mood='broken';fix=m.fix||'';cure=fix?'':m.page||'settings/brain';say(m.waiting?m.head||'等网络':'启动失败',cut(m.why,300));break;
  case'drawn':if(m.on)ink(true);else{clearTimeout(wiping);wiping=setTimeout(ink,150,false)}break;      // one mark that takes the place of another is no reason to go and come back
  case'hears':listens(m.text);break;
  case'replay':replay(m);break;
  case'speak':m.stop?hushed():m.go?goOn():aloud(m);break;
- case'answer':if(pc&&pc.here){tries=0;mood='listening';if(!catching)say('Listening','','quiet');send({t:'open'});listen();break}pc&&pc.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(fail);break;
+ case'answer':if(pc&&pc.here){tries=0;mood='listening';if(!catching)say('正在聆听','','quiet');send({t:'open'});listen();break}pc&&pc.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(fail);break;
  case'failed':fail(m.why);fix=m.fix||'';paint();break;
- case'signed in':fix='';say('Signed in to '+m.who,'Click Talk and go on','it');break;
- case'again':if(m.back){if(shy)say('The connection is back','Press Talk to go on');else call();break}send({t:'end'});recall();say('One second, reconnecting',m.fresh?'With a clean memory':'Please say that again');break;
+ case'signed in':fix='';say('已登录 '+m.who,'点「说话」继续','it');break;
+ case'again':if(m.back){if(shy)say('连接恢复了','按「说话」继续');else call();break}send({t:'end'});recall();say('稍等，重连中',m.fresh?'记忆已清空':'请再说一遍');break;
  case'toggle':pc?end():call();break;
  case'talk':byHold(m);break;
  case'wait':phrase=m.phrase;if(!phrase)unwait(m.on);arm();if(ready&&!live()&&!own&&(resting()||kind==='tip'))rest();break;
  case'woke':if(how!=='none')call();ctx=ctx||new AudioContext();blip();break;
- case'catch':catching=m.on;voiced();if(m.on)say('Listening',m.sub||'','quiet');else if(!busy&&!holding&&text[0]==='Listening')opening||mood==='calling'?pass('Connecting'):rest();break;
+ case'catch':catching=m.on;voiced();if(m.on)say('正在聆听',m.sub||'','quiet');else if(!busy&&!holding&&text[0]==='正在聆听')opening||mood==='calling'?pass('连接中'):rest();break;
  case'write':byKey();break;
  case'history':if(!seeded){seeded=true;const old=[...new Set(m.rows.map(r=>r.goal))].filter(g=>g.length<80&&!past.includes(g)).slice(0,50).reverse();past.unshift(...old);at+=old.length}break;      // the log keeps 80 letters of each; a longer one may be cut off
  case'heard':heard(m);break;
  case'access':beside(m);break;
- case'onekey':if(m.of!==of_||!holding)break;if(m.lost){const why=A.press+' belongs to another program. Click, or press '+(writeKey||'the keyboard button on the bar')+', then Alt + Y or Alt + N';mark(null);aim(keys,why);if(A.mode)tellReader(why,true)}else pick();break;
+ case'onekey':if(m.of!==of_||!holding)break;if(m.lost){const why=A.press+' 被别的程序占了。点一下，或者按 '+(writeKey||'胶囊条上的键盘按钮')+'，再按 Alt+Y 或 Alt+N';mark(null);aim(keys,why);if(A.mode)tellReader(why,true)}else pick();break;
  case'said':if(m.text&&!holding)say(m.text,'','it',busy&&time,!m.final);else if(m.text&&m.final&&A.mode==='text')tellReader(m.text);break;
  case'saying':if((!live()||way||m.quiet)&&!holding)say(m.text,'','it');break;
- case'mode':way=m.to;if(apart!==(way==='hold'&&!!m.here)){apart=!apart;voiced()}if(!take(way==='dictate'||way==='count'&&!!(pc&&pc.getSenders),m))break;hear();B.dataset.way=way;if(way==='hold')say('On hold','Say \u201cI\u2019m back\u201d','quiet');else if(m.text)say(m.text,m.sub??'','','',way==='count'&&A.mode==='text');else if(!holding)rest();break;      // the count comes as a sentence of its own, and the reader need not have both
+ case'mode':way=m.to;if(apart!==(way==='hold'&&!!m.here)){apart=!apart;voiced()}if(!take(way==='dictate'||way==='count'&&!!(pc&&pc.getSenders),m))break;hear();B.dataset.way=way;if(way==='hold')say('已暂停','说「我回来了」','quiet');else if(m.text)say(m.text,m.sub??'','','',way==='count'&&A.mode==='text');else if(!holding)rest();break;      // the count comes as a sentence of its own, and the reader need not have both
  case'job':blip();flash='';if(!busy)wanted=m.text;mine=m.text===wrote;if(live())keepIt(m.text);      // also what he said: a misheard one is quicker to mend than to say again
   if(!busy){busy='working';since=now()}from=turn;asked={text:plain(m.text),at:now()};say(m.text);break;
  case'working':wanted=m.text;busy='working';since=now();say(m.text);break;
- case'thinking':busy='thinking';say(m.web?'Checking the web':m.picture?'Looking at it':'Thinking it through','','',time);break;
+ case'thinking':busy='thinking';say(m.web?'正在查网':m.picture?'正在看':'正在想','','',time);break;
  case'step':if(!holding)say(m.text,'','',time);break;
  case'bulk':if(!holding)say(m.text,m.item||'','',time);break;
- case'guide':if(m.do==='step'&&!holding)say(m.say,m.done?'Done':'Step '+m.n+(m.of?' of '+m.of:''));break;
- case'habit':if(['run','ran','fired','missed','lost'].includes(m.do)&&m.text&&!holding)say(m.text,m.do==='run'&&m.of?`Step ${m.step} of ${m.of}`:'');break;
- case'teach':eyes=m.do==='off'?null:[m.text,m.do==='step'?`Step ${m.n}. Say ${till} at the end`:`Do it once, then say ${till=m.end||'done'}`];if(eyes)watch();else if(busy==='watching'){busy='';rest()}break;
+ case'guide':if(m.do==='step'&&!holding)say(m.say,m.done?'完成':'第 '+m.n+' 步'+(m.of?' / 共 '+m.of+' 步':''));break;
+ case'habit':if(['run','ran','fired','missed','lost'].includes(m.do)&&m.text&&!holding)say(m.text,m.do==='run'&&m.of?`第 ${m.step} 步 / 共 ${m.of} 步`:'');break;
+ case'teach':eyes=m.do==='off'?null:[m.text,m.do==='step'?`第 ${m.n} 步。最后说 ${till}`:`做一次，然后说 ${till=m.end||'完成'}`];if(eyes)watch();else if(busy==='watching'){busy='';rest()}break;
  case'turn':yours=m.text;if(!busy&&!holding)rest();break;
- case'stopping':flash='stopped';say('Stopping');break;
+ case'stopping':flash='stopped';say('停下中');break;
  case'ring':if(!m.on){chime();say(m.text);break}if(!ringer||ringer.text!==m.text){asking=now();host.front()}ringer={at:0,n:ringer&&ringer.text===m.text?ringer.n:m.quiet?1:0,skipped:0,text:m.text,alarm:m.alarm,end:now()+1000*m.loud};$('bell').textContent=m.text;if(!A.mode)$('aloud').textContent=m.text;else if(!live()||A.mode==='text')tellReader(m.text,true);strike();paint();break;
  case'rung':ringer=null;if(m.text&&!holding&&!busy)say(m.text,'','quiet');else paint();break;
  case'note':if(!holding&&!busy)say(m.text,'','quiet');break;
  case'hold':{const here=has(),made=!!m.head,p=m.many||made?null:/^Press ([^"]+?): ([^"][\s\S]*)$/.exec(m.what),q=m.many||made?'':p?p[2]:quoted(m.what);     // what it does, to whom and where under the question; what goes out, all of it, in the box
-  const h=(m.who?m.who+': ':'')+(made?m.head:m.many?m.what+'?':p?'Press '+p[1]+'?':head(m.what)),lines=m.lines||[],first=x=>/^(?:To|Cc|Bcc|Subject|Title)\b/i.test(x);
-  holding=false;hand=!!m.press;if(!m.again&&!m.quick)next=null;asking=now();close();host.front();facts=[m.quick&&'That was quick. Read it first',m.by,made?(m.sub||[]).map(x=>/[\u0590-\u08ff]/.test(x)?'\u2068'+x+'\u2069':x).join(' \u00b7 '):[m.cost?m.does+', '+m.cost:m.does,m.to&&'To '+m.to,m.place].filter(Boolean).join(' \u00b7 ')].filter(Boolean).join('\n');         // by: who is behind it, first and on a line of its own
+  const h=(m.who?m.who+': ':'')+(made?m.head:m.many?m.what+'?':p?'按 '+p[1]+'？':head(m.what)),lines=m.lines||[],first=x=>/^(?:To|Cc|Bcc|Subject|Title)\b/i.test(x);
+  holding=false;hand=!!m.press;if(!m.again&&!m.quick)next=null;asking=now();close();host.front();facts=[m.quick&&'太快了，先看一遍',m.by,made?(m.sub||[]).map(x=>/[\u0590-\u08ff]/.test(x)?'\u2068'+x+'\u2069':x).join(' \u00b7 '):[m.cost?m.does+', '+m.cost:m.does,m.to&&'To '+m.to,m.place].filter(Boolean).join(' \u00b7 ')].filter(Boolean).join('\n');         // by: who is behind it, first and on a line of its own
   $('item').className=[m.many&&'many',m.code&&'code'].filter(Boolean).join(' ');
   /* the headline is TerpPilot's own (effects.py). What the window or he himself wrote stands in the box, and in front of it in grey what it is */
-  if(made)boxed([['Not in your request: ',m.new],['It says: ',m.about||m.says],...lines.filter(first).map(cells),['',m.body],...lines.filter(x=>!first(x)).map(cells),m.picked?['Files: ',h.includes(m.picked)?'':m.picked]:[m.line?'It is this one: ':'Selected: ',m.item]]);
-  else $('item').textContent=[m.new&&'Not in your request: '+m.new,m.says,q,m.item&&m.item!==q&&!h.includes(m.item)?m.item:'',...lines].filter(Boolean).join('\n');
-  of_=m.of;$('yes').firstChild.nodeValue=m.yes||'Yes, do it';$('no').firstChild.nodeValue=m.no||'No, leave it';big=h.length<=90;
+  if(made)boxed([[ '不在你的请求里：',m.new],['它说：',m.about||m.says],...lines.filter(first).map(cells),['',m.body],...lines.filter(x=>!first(x)).map(cells),m.picked?['文件：',h.includes(m.picked)?'':m.picked]:[m.line?'就是这个：':'选中的：',m.item]]);
+  else $('item').textContent=[m.new&&'不在你的请求里：'+m.new,m.says,q,m.item&&m.item!==q&&!h.includes(m.item)?m.item:'',...lines].filter(Boolean).join('\n');
+  of_=m.of;$('yes').firstChild.nodeValue=m.yes||'是，就这样做';$('no').firstChild.nodeValue=m.no||'不，算了';big=h.length<=90;
   say(h,'');holding=true;aim(here||!!m.again);mark();lay=mouse;rested();if(A.mode&&!keys&&!(live()&&!way&&A.mode==='voice'))tellReader(spokenCard(),'card');$('line').scrollTop=$('item').scrollTop=0;more()}break;
  case'press':if(holding){hand=true;aim(keys)}break;
- case'held':if(!holding)break;holding=false;mark();if(ringer)asking=now();{const k=keys;keys=false;if(way==='hold')on({t:'mode',to:way,here:apart});else if(next)say(...next);else if(m.yes)say(text[0].replace(/\?$/,''),'',busy?'':'quiet',busy&&time),A.mode&&clearTimeout(reading);else say(m.gone?'Answered over there':'Left it','','quiet');if(k)typing?$('box').focus():back()}break;
- case'result':busy='';from=turn;answer={ask:wanted,text:m.text.replace(/^Done: /,''),at:now()};{const s=(m.ms/1000).toFixed(1)+' s';flash=m.status==='stopped'?'stopped':'';if(flash)setTimeout(()=>{flash='';paint()},1800);
-  if(m.status==='done'&&/^Done: /.test(m.text))say(cap(m.text.slice(6)),'','quiet',s);else if(m.status==='turn')rest();else if(!live()||m.status==='stopped')say(m.text,m.status==='ask'&&!live()&&writeKey?writeKey+' to answer':m.by||'','it');else{time=s;last=now();paint()}}if(eyes)watch();break;
+ case'held':if(!holding)break;holding=false;mark();if(ringer)asking=now();{const k=keys;keys=false;if(way==='hold')on({t:'mode',to:way,here:apart});else if(next)say(...next);else if(m.yes)say(text[0].replace(/\?$/,''),'',busy?'':'quiet',busy&&time),A.mode&&clearTimeout(reading);else say(m.gone?'已在那边回答':'已放下','','quiet');if(k)typing?$('box').focus():back()}break;
+ case'result':busy='';from=turn;answer={ask:wanted,text:m.text.replace(/^Done: /,''),at:now()};{const s=(m.ms/1000).toFixed(1)+' 秒';flash=m.status==='stopped'?'stopped':'';if(flash)setTimeout(()=>{flash='';paint()},1800);
+  if(m.status==='done'&&/^Done: /.test(m.text))say(cap(m.text.slice(6)),'','quiet',s);else if(m.status==='turn')rest();else if(!live()||m.status==='stopped')say(m.text,m.status==='ask'&&!live()&&writeKey?writeKey+' 回答':m.by||'','it');else{time=s;last=now();paint()}}if(eyes)watch();break;
  case'ended':if(m.why)hang(m.why,m.kept);break;
  case'work':if(m.do==='card')worker(m);break;
  case'agent':agent(m);break;
@@ -320,17 +320,17 @@ function agent(m){const id=m.app+'/'+m.id;if(m.do==='list'||m.do==='hook')return
  if(m.do==='sent'&&m.ok!==false&&!m.waiting&&!crew.has(id))return;       // only told something: nothing comes back
  const a=mate(id,{app:m.app,id:m.id}),mine=a.log[a.log.length-1];a.name=m.name||a.name||m.app;a.alone=!!m.alone;
  if(m.do==='sent'){if(mine&&mine.sending)mine.sending=false;else note(a,'me',m.text);
-  if(m.ok===false){news(a,'failed','did not arrive');note(a,'bad',cap(m.why||'It did not arrive')+'.')}else if(m.waiting){a.state='waiting';a.step='answering';a.until=now()+LONG}}
- if(m.do==='needs'){news(a,'needs',m.step||'needs you');a.until=now()+LONG;note(a,'note',m.why||'It needs you in the app before it can go on.')}
- if(m.do==='answer'){news(a,m.more?'waiting':'replied',m.more?'on it':'replied');note(a,m.text?'them':'note',m.text||'It is done, but wrote nothing back.')}
- if(m.do==='done'){const need=m.state==='needs_you';news(a,need?'needs':'replied',need?'needs you':'done');note(a,'note',need?'It stopped and needs you in the app.':'It is done.')}
+  if(m.ok===false){news(a,'failed','没送到');note(a,'bad',cap(m.why||'没送到')+'.')}else if(m.waiting){a.state='waiting';a.step='回答中';a.until=now()+LONG}}
+ if(m.do==='needs'){news(a,'needs',m.step||'需要你');a.until=now()+LONG;note(a,'note',m.why||'需要你在应用里处理，它才能继续。')}
+ if(m.do==='answer'){news(a,m.more?'waiting':'replied',m.more?'干着呢':'已回复');note(a,m.text?'them':'note',m.text||'做好了，但没写回内容。')}
+ if(m.do==='done'){const need=m.state==='needs_you';news(a,need?'needs':'replied',need?'需要你':'完成');note(a,'note',need?'停下了，需要你在应用里处理。':'做好了。')}
  crews(1)}
 function worker(m){const id='work/'+m.id,was=crew.get(id),over_=['done','stopped','failed'].includes(m.state);if(m.parent&&crew.has('work/'+m.parent)||!was&&over_&&!m.result)return;
- const a=was||mate(id,{work:true,app:m.app||'Background agent',id:m.id,name:m.name||'Agent',until:now()+LONG}),fresh=a.was!==m.state;a.was=m.state;a.files=(m.files||[]).length;
+ const a=was||mate(id,{work:true,app:m.app||'后台智能体',id:m.id,name:m.name||'智能体',until:now()+LONG}),fresh=a.was!==m.state;a.was=m.state;a.files=(m.files||[]).length;
  if(m.state==='working'||m.state==='queued'){a.state='waiting';a.step=m.state==='queued'?'waiting':m.step||'working'}
  else if(fresh){mate(id);if(m.state==='stopped'){a.state='';a.step='stopped';a.until=now()+SHORT}
-  else if(m.state==='needs_you'){news(a,'needs','needs you');a.until=now()+LONG}
-  else{const good=m.state==='done';news(a,good?'replied':'failed',good?'done':'failed');note(a,good?'them':'bad',m.result||(good?'Done.':'It failed.'))}}
+  else if(m.state==='needs_you'){news(a,'needs','需要你');a.until=now()+LONG}
+  else{const good=m.state==='done';news(a,good?'replied':'failed',good?'done':'failed');note(a,good?'them':'bad',m.result||(good?'好了。':'失败了。'))}}
  crews(fresh)}
 const dot=s=>{const i=document.createElement('i');i.className='state '+s;return i};
 function crews(fresh){const t=now(),room=Math.min(screen.availHeight,innerHeight||9999)+'px';if(B.style.getPropertyValue('--room')!==room)B.style.setProperty('--room',room);
@@ -342,7 +342,7 @@ function crews(fresh){const t=now(),room=Math.min(screen.availHeight,innerHeight
  /* the dot stands for whatever has no box of its own right now; it stays put while the mouse is near, so it can be hit */
  const rest=cur?[]:all.filter(a=>(a.unread||a.state==='waiting'||a.state==='needs')&&a.until<=t),n=rest.filter(a=>a.unread).length,d=$('dot'),i=d.firstChild;
  const top=rest.find(a=>a.state==='needs')||rest.find(a=>a.unread)||rest[0];d.hidden=!top;
- if(top){d.className=top.state==='needs'?'needs':!n?'waiting':top.state==='failed'?'failed':'';i.className=n>1?'n':'';i.textContent=n>1?Math.min(n,9):'';d.title=d.ariaLabel=n>1?n+' agents have something for you':top.name+' '+top.step;d.onclick=()=>card(top.key)}
+ if(top){d.className=top.state==='needs'?'needs':!n?'waiting':top.state==='failed'?'failed':'';i.className=n>1?'n':'';i.textContent=n>1?Math.min(n,9):'';d.title=d.ariaLabel=n>1?n+' 个智能体有事找你':top.name+' '+top.step;d.onclick=()=>card(top.key)}
  if(cur&&fresh)fill()}
 function card(id){const a=crew.get(id);if(!a)return;keep();cur=id;a.unread=false;if(a.state!=='waiting')a.until=0;$('card').hidden=false;crews();fill(true);send({t:'agent',do:'card',app:a.app,id:a.work?'':a.id});
  grab(a.work||a.alone?$('talk'):$('back'))}
@@ -352,11 +352,11 @@ function fill(anew){const a=crew.get(cur),all=[...crew.values()],tabs=$('tabs'),
  if(now_!==tabbed){tabbed=now_;
   if(all.length<2){const h=document.createElement('h2');h.textContent=a.name;tabs.replaceChildren(h);tabs.removeAttribute('role')}
   else{tabs.setAttribute('role','tablist');tabs.replaceChildren(...all.map(x=>{const b=document.createElement('button'),s=document.createElement('span');b.setAttribute('role','tab');b.setAttribute('aria-selected',x===a);
-    s.textContent=x.name;b.title=x.name+' in '+x.app;if(x.unread||x.state==='waiting'||x.state==='needs')b.append(dot(x.state));b.append(s);b.onclick=()=>card(x.key);return b}));
+    s.textContent=x.name;b.title=x.name+'，在 '+x.app;if(x.unread||x.state==='waiting'||x.state==='needs')b.append(dot(x.state));b.append(s);b.onclick=()=>card(x.key);return b}));
    tabs.querySelector('[aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'})}sides()}
- const o=$('open');o.textContent=a.alone?'':!a.work?'Open '+a.app:a.state==='waiting'?'Stop it':a.files?'Open the result':'';o.hidden=!o.textContent;
- $('when').textContent=a.app+' \u00b7 '+(a.state==='waiting'?(a.step||'working'):a.state==='needs'?'needs you':(a.step?a.step+' ':'')+a.clock.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}));
- $('reply').hidden=!!(a.work||a.alone);if(anew){$('back').value=a.draft;$('back').placeholder=$('back').ariaLabel='Answer '+cut(a.name,30);$('go').disabled=!a.draft.trim()}
+ const o=$('open');o.textContent=a.alone?'':!a.work?'打开 '+a.app:a.state==='waiting'?'停下':a.files?'打开结果':'';o.hidden=!o.textContent;
+ $('when').textContent=a.app+' \u00b7 '+(a.state==='waiting'?(a.step||'工作中'):a.state==='needs'?'需要你':(a.step?a.step+' ':'')+a.clock.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}));
+ $('reply').hidden=!!(a.work||a.alone);if(anew){$('back').value=a.draft;$('back').placeholder=$('back').ariaLabel='回复 '+cut(a.name,30);$('go').disabled=!a.draft.trim()}
  const sig=a.key+'/'+a.log.length+(a.log.length?a.log[a.log.length-1].text.length:'');if(sig===drawn)return;drawn=sig;const box=$('talk');box.hidden=!a.log.length;
  box.replaceChildren(...a.log.map(x=>{const d=document.createElement('div');d.className=x.who;d.append(x.who==='them'?rich(x.text):x.text);return d}));
  const mine=[...box.querySelectorAll('.me')].pop(),end=a.log[a.log.length-1];box.scrollTop=end&&end.who==='them'&&mine?mine.offsetTop-box.offsetTop-10:box.scrollHeight}
@@ -375,7 +375,7 @@ $('tabs').onscroll=sides;$('shut').onclick=close;
 $('open').onclick=()=>{const a=crew.get(cur),stop=a&&a.work&&a.state==='waiting';if(!a)return;send(a.work?{t:'work',do:stop?'stop':'open',id:a.id}:{t:'agent',do:'open',app:a.app,id:a.id});if(!stop)close()};
 $('back').oninput=()=>{$('go').disabled=!$('back').value.trim()};
 $('reply').onsubmit=e=>{e.preventDefault();const a=crew.get(cur),v=$('back').value.trim();if(!a||!v)return;$('back').value=a.draft='';$('go').disabled=true;
- note(a,'me',v);a.log[a.log.length-1].sending=true;a.state='waiting';a.step='answering';a.until=now()+LONG;send({t:'agent',do:'send',app:a.app,id:a.id,text:v});crews(1)};
+ note(a,'me',v);a.log[a.log.length-1].sending=true;a.state='waiting';a.step='回答中';a.until=now()+LONG;send({t:'agent',do:'send',app:a.app,id:a.id,text:v});crews(1)};
 /* ---- clicks -------------------------------------------------------------------------------------------------------- */
 $('main').onclick=()=>busy?send({t:'stop'}):typing&&(ready||!fix&&!cure)?$('type').requestSubmit():yours?send({t:'stop'}):own?send({t:'dictate',do:'end'}):fix?send({t:'signin',who:fix}):cure?send({t:'panel',page:cure}):call();$('end').onclick=()=>end();
 /* The card opens under a mouse that may be on its way to something else, Stop for one: a click that comes sooner than anybody can read is not a yes. */
@@ -383,11 +383,11 @@ $('yes').onclick=()=>!tooSoon()&&send({t:'answer',yes:true});$('no').onclick=()=
 $('okay').onclick=()=>!tooSoon()&&send({t:'rung'});$('later').onclick=()=>!tooSoon()&&send({t:'rung',later:true});
 host.on(m=>{if(m.do==='mute')$('mute').click();if(m.do==='full'){full=m.on;paint();crews()}});
 $('mute').onclick=()=>{if(!mic)return;keyed=false;hush(!muted);waiting?rest():say('','','quiet')};
-function hush(on){if(!mic)return;muted=on;hear();$('mute').setAttribute('aria-pressed',String(muted));$('mute').title=muted?'Unmute':'Mute';$('slash').setAttribute('visibility',muted?'visible':'hidden');host.muted(muted);paint()}
+function hush(on){if(!mic)return;muted=on;hear();$('mute').setAttribute('aria-pressed',String(muted));$('mute').title=muted?'取消静音':'静音';$('slash').setAttribute('visibility',muted?'visible':'hidden');host.muted(muted);paint()}
 $('book').onclick=()=>send({t:'panel',page:'history'});
 $('write').onclick=()=>write(!typing);
 function write(on){typing=on;if(on)close();paint();if(!on)return back();if(!seeded)send({t:'history'});$('told').scrollTop=0;grab($('box'))}
-$('type').onsubmit=e=>{e.preventDefault();const v=$('box').value.trim();if(!v)return;if(!ready)return say(text[0],'Not ready yet. Press Enter again in a moment.','quiet');
+$('type').onsubmit=e=>{e.preventDefault();const v=$('box').value.trim();if(!v)return;if(!ready)return say(text[0],'还没好，过一会儿再按回车。','quiet');
  keepIt(v);wrote=v;$('box').value=draft='';write(false);send({t:'type',text:v})};
 /* ---- without a mouse ------------------------------------------------------------------------------------------------
    One key from anywhere puts the cursor here, or takes it away again. Enter only ever sends what is in the box. A yes is Alt + Y, or Tab to the button:
@@ -399,8 +399,8 @@ function grab(el){clearTimeout(leaving);leaving=0;gone=false;Promise.resolve(hos
 function back(){clearTimeout(leaving);leaving=0;gone=true;if(over==='tab')over=false;if(down.size)leaving=setTimeout(()=>{down.clear();back()},1200);else host.typing(false)}
 function byKey(){const here=has();if(holding){const on=!(here&&keys);aim(on);if(!on)back()}else write(!(typing&&here&&!cur))}
 /* The question gets the keyboard, or only says how it can. hand: a video or a call is on, and a spoken yes may be theirs. Beside a screen reader it may be that one's, and it is told the keys either way */
-const HOW={key:()=>'Press '+A.press+' when your answer is marked',rest:()=>'Rest the mouse on your answer'};
-function aim(on,why){keys=on;text[1]=[facts,why?why:A.answer!=='usual'?HOW[A.answer]():hand&&!A.mode?'Somebody else can be heard, so press "'+$('yes').firstChild.nodeValue+'"'+(on||!writeKey?'':' or '+writeKey+', then Alt + Y'):on||live()&&!hand&&facts?'':live()&&!hand?'Say yes or no':writeKey?writeKey+', then Alt + Y or Alt + N':''].filter(Boolean).join('\n');paint();if(on){$('ask').focus();grab($('ask'))}}
+const HOW={key:()=>'你的答案标亮时按 '+A.press,rest:()=>'把鼠标停在你的答案上'};
+function aim(on,why){keys=on;text[1]=[facts,why?why:A.answer!=='usual'?HOW[A.answer]():hand&&!A.mode?'能听见别人说话，所以按「'+$('yes').firstChild.nodeValue+'」'+(on||!writeKey?'':'，或按 '+writeKey+' 再按 Alt+Y'):on||live()&&!hand&&facts?'':live()&&!hand?'说行或不行':writeKey?writeKey+'，再按 Alt+Y 或 Alt+N':''].filter(Boolean).join('\n');paint();if(on){$('ask').focus();grab($('ask'))}}
 function earlier(e,by){const b=$('box'),same=b.value===past[at];if(b.clientHeight>40&&!same&&b.selectionEnd)return;if(by<0?!at:at===past.length)return;
  e.preventDefault();at+=by;b.value=at===past.length?draft:past[at];b.setSelectionRange(b.value.length,b.value.length)}
 $('box').oninput=()=>{draft=$('box').value;at=past.length;grow()};
@@ -434,25 +434,25 @@ function restOn(x,went){if(A.answer!=='rest')return;const el=x&&x.closest?x.clos
 /* first: where it was found lying. A page or a bar that moves under it is told as a move of the mouse as well, so what counts is that it has gone a few points on the screen */
 addEventListener('mousemove',e=>{const p={x:e.screenX,y:e.screenY};if(!spot||p.x===spot.x&&p.y===spot.y)first=p;spot=p;mouse={x:e.clientX,y:e.clientY};restOn(e.target,Math.hypot(p.x-first.x,p.y-first.y)>=4)});document.documentElement.addEventListener('mouseleave',()=>{mouse=spot=null;restOn(null)});
 /* The card in one go for a screen reader: what, to whom, with what, and how to answer */
-function spokenCard(){const box=$('item').innerText.trim(),long=box.length>1200;return [text[0],facts,long?box.slice(0,1200)+' ... and '+(box.length-1200)+' more letters, all of them on the card':box,A.answer!=='usual'?HOW[A.answer]():(live()&&!hand?'Say yes or no, or press ':'Press ')+(writeKey||'the keyboard button on the bar')+', then Alt + Y or Alt + N'].filter(Boolean).join('\n')}
+function spokenCard(){const box=$('item').innerText.trim(),long=box.length>1200;return [text[0],facts,long?box.slice(0,1200)+' ……还有 '+(box.length-1200)+' 个字，全部在卡片上':box,A.answer!=='usual'?HOW[A.answer]():(live()&&!hand?'说行或不行，或者按 ':'按 ')+(writeKey||'胶囊条上的键盘按钮')+'，再按 Alt+Y 或 Alt+N'].filter(Boolean).join('\n')}
 /* it opens up while the mouse is on it */
 let leave;const near_=on=>{clearTimeout(leave);if(on&&!over){over=true;paint();crews()}else if(!on&&over)leave=setTimeout(()=>{over=false;last=Math.max(last,now()-1500);paint();crews()},350)};
 addEventListener('mousemove',e=>e.target===wipe?clearTimeout(leave):near_(!!e.target.closest('#cap,.chip')));document.documentElement.addEventListener('mouseleave',()=>near_(false));
 /* ---- the call ------------------------------------------------------------------------------------------------------ */
-async function call(still=false){if(pc||opening||own||!ready)return;if(how==='none')return byKey();opening=true;mood='calling';if(!catching)pass('Connecting');
+async function call(still=false){if(pc||opening||own||!ready)return;if(how==='none')return byKey();opening=true;mood='calling';if(!catching)pass('连接中');
  try{ctx=ctx||new AudioContext();await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,800))]);        // without speakers it may never answer
   if(waiting){waiting=false;hush(false)}else{mic=await mike();near=tap(mic);known()}ear=meter(mic);if((keyed||still)&&!talking)hush(true);
   if(how==='local'){pc={here:1,close:hushed};out=ctx.createMediaStreamDestination();mouth=meter(out.stream);hearing();cutIn();send({t:'offer',sdp:'here'});return}
   pc=new RTCPeerConnection();const me=pc;pc.addTrack(mic.getAudioTracks()[0],mic);voiced();
-  const dc=pc.createDataChannel('oai-events');dc.onopen=()=>{if(me===pc){tries=0;mood='listening';if(!catching)pass(muted?'':'Listening');send({t:'open'});listen()}};
-  setTimeout(()=>{if(me!==pc||dc.readyState==='open')return;send({t:'slow',ice:pc.iceConnectionState,state:pc.connectionState,answered:!!pc.remoteDescription});if(tries++){tries=0;fail('The voice did not connect. Try again.')}else{lost();recall('',true)}},8000);
+  const dc=pc.createDataChannel('oai-events');dc.onopen=()=>{if(me===pc){tries=0;mood='listening';if(!catching)pass(muted?'':'正在聆听');send({t:'open'});listen()}};
+  setTimeout(()=>{if(me!==pc||dc.readyState==='open')return;send({t:'slow',ice:pc.iceConnectionState,state:pc.connectionState,answered:!!pc.remoteDescription});if(tries++){tries=0;fail('语音没连上。再试一次。')}else{lost();recall('',true)}},8000);
   pc.ontrack=e=>{const a=new Audio();a.muted=!!way||A.mode==='text';a.srcObject=e.streams[0];a.play();pc.sound=a;mouth=meter(e.streams[0]);hearing()};
-  pc.onconnectionstatechange=()=>{const s=me.connectionState,gone=()=>{if(me===pc&&['failed','disconnected'].includes(me.connectionState)){lost(!muted);hang('The connection dropped',true)}};if(s==='failed')gone();else if(s==='disconnected')setTimeout(gone,5000)};      // a short gap in the wireless heals by itself
+  pc.onconnectionstatechange=()=>{const s=me.connectionState,gone=()=>{if(me===pc&&['failed','disconnected'].includes(me.connectionState)){lost(!muted);hang('连接断了',true)}};if(s==='failed')gone();else if(s==='disconnected')setTimeout(gone,5000)};      // a short gap in the wireless heals by itself
   await pc.setLocalDescription(await pc.createOffer());
   await new Promise(r=>{if(pc.iceGatheringState==='complete')r();pc.onicegatheringstatechange=()=>pc&&pc.iceGatheringState==='complete'&&r();setTimeout(r,1500)});
   send({t:'offer',sdp:pc.localDescription.sdp,voice:localStorage.voice||null})
  }catch(e){fail(deafWhy(e))}finally{opening=false}}
-const deafWhy=e=>e.name==='NotAllowedError'?'Windows blocked the microphone. Allow it in Settings, then try again.':e.name==='NotFoundError'?'No microphone found. Plug one in, then try again.':e.name==='NotReadableError'?'Another program holds the microphone. Close it, then try again.':String(e.message||e);
+const deafWhy=e=>e.name==='NotAllowedError'?'Windows 拦了麦克风。在设置里允许后再试。':e.name==='NotFoundError'?'没找到麦克风。插上再试。':e.name==='NotReadableError'?'麦克风被别的程序占着。关掉它再试。':String(e.message||e);
 /* Dictation. In a call the voice service gets silence meanwhile; without one the microphone opens for just as long, for this PC's own ears alone. False while it is still opening. */
 let aside=false,newest={};
 let apart=false;      // "hold on a second": he talks to somebody else, and this PC's own ears wait for "I'm back"
@@ -466,17 +466,17 @@ async function arm(){if(!phrase||!ready||mic||pc||own||opening||arming)return;ar
 function unwait(on){if(!on)quietly=false;if(waiting){quietly=!!on&&muted;if(muted)host.muted(false);waiting=muted=false;shut();if(resting())rest()}}
 /* The call key, held: he is heard for as long as it is down. A tap starts and ends a call as always. */
 let keyed=false,talking=false,was=false;
-function byHold(m){if(m.on){was=!!pc||opening;talking=true;if(was){hush(false);if(!busy&&!holding)say('Listening','','quiet')}else call();return}
+function byHold(m){if(m.on){was=!!pc||opening;talking=true;if(was){hush(false);if(!busy&&!holding)say('正在聆听','','quiet')}else call();return}
  talking=false;if(!m.held){keyed=false;if(was&&pc)end();return}
- keyed=true;setTimeout(()=>{if(keyed&&!talking&&(pc||opening)){hush(true);if(text[0]==='Listening')say('','','quiet')}},60)}       // the last sound of his last word is still on its way when he lets go
+ keyed=true;setTimeout(()=>{if(keyed&&!talking&&(pc||opening)){hush(true);if(text[0]==='正在聆听')say('','','quiet')}},60)}       // the last sound of his last word is still on its way when he lets go
 function take(on,m){
- newest=m; if(pc){if(on&&keyed)hush(false);if(on&&muted){send({t:'dictate',do:'drop',why:'Muted. Unmute first'});return false}
+ newest=m; if(pc){if(on&&keyed)hush(false);if(on&&muted){send({t:'dictate',do:'drop',why:'已静音，先取消静音'});return false}
   if(on!==aside){aside=on;voiced();if(!on&&keyed&&!talking)hush(true)}return true}
  if(on===own)return !on||!!mic;
  own=on;if(!on){shut();setTimeout(arm);return true}
  if(waiting){waiting=false;hush(false);ctx=ctx||new AudioContext();ear=meter(mic);return true}
- if(!holding)say('One moment','','quiet');(async()=>{let s;try{ctx=ctx||new AudioContext();await ctx.resume();s=await mike()}catch(e){if(own)send({t:'dictate',do:'drop',why:deafWhy(e)});return}
-  if(!own||pc||mic)return s.getTracks().forEach(t=>t.stop());mic=s;ear=meter(mic);near=tap(mic);known();if(!holding)say(newest.text||'Listening',newest.sub||'')})();return false}
+ if(!holding)say('稍等','','quiet');(async()=>{let s;try{ctx=ctx||new AudioContext();await ctx.resume();s=await mike()}catch(e){if(own)send({t:'dictate',do:'drop',why:deafWhy(e)});return}
+  if(!own||pc||mic)return s.getTracks().forEach(t=>t.stop());mic=s;ear=meter(mic);near=tap(mic);known();if(!holding)say(newest.text||'正在聆听',newest.sub||'')})();return false}
 function shut(){if(mic)mic.getTracks().forEach(t=>t.stop());if(near)near.close();near=mic=ear=null}
 function fail(why){lost();hang(cut(String(why&&why.message||why),140),true)}
 /* It was not him who ended it, so what he asked for goes on. back: the program may ring again once the connection is there. */
@@ -489,13 +489,13 @@ let using='',plugs,shy=false;    // shy: he was muted when the call dropped, so 
 const known=async()=>{if(!mic)return;hear();mic.getAudioTracks()[0].onended=changed;using=await chosen()};
 function changed(){clearTimeout(plugs);plugs=setTimeout(async()=>{if(!mic)return arm();if(opening||mic.getAudioTracks()[0].readyState!=='ended'&&await chosen()===using)return;const me=pc;
  try{const s=await mike(),t=s.getAudioTracks()[0];if(me!==pc||!mic)return t.stop();t.enabled=!muted&&!A.shut;if(pc&&pc.getSenders&&!aside&&!apart)await pc.getSenders()[0].replaceTrack(t);
-  mic.getTracks().forEach(x=>x.stop());near.close();mic=s;near=tap(s);known();if(waiting)return;ear=meter(s);pass('Using the other microphone')}
- catch{if(waiting)return unwait(true);if(me===pc&&mic)pass('The microphone is gone. Plug one in')}},700)}
+  mic.getTracks().forEach(x=>x.stop());near.close();mic=s;near=tap(s);known();if(waiting)return;ear=meter(s);pass('正在用另一个麦克风')}
+ catch{if(waiting)return unwait(true);if(me===pc&&mic)pass('麦克风不见了，插上')}},700)}
 if(navigator.mediaDevices)navigator.mediaDevices.addEventListener('devicechange',changed);
 function end(){send({t:'end'});hang()}
 function recall(...how){const k=keyed,m=muted;hang(...how);keyed=k;call(m)}      // somebody who holds the key, or had muted it, does not find the microphone open afterwards
 function hang(why,kept){if(!kept){busy='';holding=keys=false}if(pc)shy=muted||keyed;if(muted)host.muted(false);muted=keyed=waiting=catching=false;flash='';way='';from=turn=0;B.dataset.way='';$('mute').setAttribute('aria-pressed','false');$('slash').setAttribute('visibility','hidden');
- shut();own=aside=apart=false;if(pc){pc.sound&&(pc.sound.srcObject=null);const p=pc;pc=null;p.close()}mouth=null;mood=ready?'idle':'warming';if(!kept||why||!busy&&!holding)say(why||(ready?calmed='Terp':'Waking up'),'',why?'':'quiet');else paint();setTimeout(arm)}
+ shut();own=aside=apart=false;if(pc){pc.sound&&(pc.sound.srcObject=null);const p=pc;pc=null;p.close()}mouth=null;mood=ready?'idle':'warming';if(!kept||why||!busy&&!holding)say(why||(ready?calmed='Terp':'唤醒中'),'',why?'':'quiet');else paint();setTimeout(arm)}
 /* speech made on this PC, one sentence after the other. The moment you talk it is quiet; if that was only a cough, it goes on from a little before */
 let how='',out=null,line=Promise.resolve(),round=0,play=null,held=false,wake=.04,fooled=0;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -538,7 +538,7 @@ function hearing(){let loud=false,q=0;const t=setInterval(()=>{if(!mouth)return 
 /* tells the program when you are talking and when you are not */
 function listen(){let on=false,q=0,dead=0,mine=ear;const t=setInterval(()=>{if(!ear||ear!==mine)return clearInterval(t);const v=ear.level();
   /* not one bit of sound since the call began: a mic that is switched off or muted. Said once, because he would only see that nothing happens */
-  if(dead>=0&&!muted&&!A.shut){dead=v?-1:dead+1;if(dead===(mic&&mic.getAudioTracks()[0].muted?20:240)){dead=-1;if((!text[0]||kind==='tip')&&!busy&&!holding)say('No sound from your microphone','Is it muted or switched off?')}}
+  if(dead>=0&&!muted&&!A.shut){dead=v?-1:dead+1;if(dead===(mic&&mic.getAudioTracks()[0].muted?20:240)){dead=-1;if((!text[0]||kind==='tip')&&!busy&&!holding)say('麦克风没声音','是不是静音或关掉了？')}}
   if(v>.03){q=0;if(!on){on=true;send({t:'ear',on})}}else if(on&&++q>6){on=false;send({t:'ear',on})}},50)}
 /* the mark moves with whoever is talking; it rests when nobody is. Whole pixels of this screen, so the five are the same at every size */
 let grain=0,high=[];const px=v=>Math.max(1,Math.round(v*grain))/grain;
@@ -546,5 +546,5 @@ const bars=[...document.querySelectorAll('#mark i')],h=[0,0,0,0,0];
 setInterval(()=>{const you=ear&&!muted&&way!=='hold'?ear.level():0,her=mouth?mouth.level():0,src=her>.02?mouth:ear,f=src&&Math.max(you,her)>.02?src.bands():null,t=now()/1000;
  if(grain!==devicePixelRatio){grain=devicePixelRatio;$('mark').style.setProperty('--bar',px(3)+'px');$('mark').style.setProperty('--gap',Math.floor(2.5*grain)/grain+'px')}
  bars.forEach((b,i)=>{let v=f?Math.pow(f[[14,7,3,9,18][i]]/255,1.6)*1.05:0;if(busy&&!holding&&!f&&flash!=='stopped')v=still.matches?.3:.26+.2*Math.sin(t*4-i*.9);const n=h[i]+(v-h[i])*(v>h[i]?.6:.22);if(Math.abs(n-h[i])>.004||n<.01&&h[i]>0){h[i]=n<.01?0:n;const s=px(3+19*Math.min(1,h[i]))+'px';if(high[i]!==s)b.style.height=high[i]=s}})},33);
-say('Waking up','','quiet');if(K.has('preview')){window.preview=on;window.poke=(o)=>{eval(o)}}else connect();
+say('唤醒中','','quiet');if(K.has('preview')){window.preview=on;window.poke=(o)=>{eval(o)}}else connect();
 </script></body></html>

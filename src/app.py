@@ -256,7 +256,10 @@ class Session:
         self.goes_on, self.opened, self.tick, self.full_at, self.odd = False, 0.0, None, 0.0, {}     # goes_on: the call dropped, but what he asked for goes on
         self.ringing = False                # a call that dropped is about to come back by itself
         self.hands = Hands("terppilot-live")
-        self.hands.call("set_agent_cursor_enabled", enabled=False)
+        self.hands.call("set_agent_cursor_enabled", enabled=True)  # Skydive form: blue agent cursor glides to clicks, real mouse untouched
+        self.hands.call("set_agent_cursor_motion", glide_duration_ms=500, idle_hide_ms=4000, dwell_after_click_ms=350,
+                        effects=dict(glow=True, ripple=True, trail=True, squish=True))
+        self.hands.call("set_agent_cursor_badge", show_session_label=False)
         self.shell_pid, self.real = window_pid, self.data == DATA and not os.environ.get("TERPPILOT_DATA")       # real: not a test with a folder of its own
         self.speakers = Speakers()
         self.speakers.start(window_pid or os.getpid(), lambda: self.state == "live" or self.dictation.on or self.wake and self.wake.listens(), lambda why: self.log("note", text=why))
@@ -469,7 +472,7 @@ class Session:
             self.feedback(dict(note=f'He said: "{text}"{last or ""}'), None)
         except OSError as e:
             return self.full(e)
-        self.push(t="note", text="Written down for whoever builds me")
+        self.push(t="note", text="已记下，给做我的人看")
         self.log("feedback", text=text)
         try:
             self.voice.know("What the user just said is already written down for whoever builds you, together with what happened. One or two words are enough.")
@@ -808,10 +811,10 @@ class Session:
         gone = lambda: self.state != "live" and self.call == call
         while again and gone():
             if not self.ringing:
-                return self.push(t="ended", why="I stay off. Press Talk to go on", kept=True)
+                return self.push(t="ended", why="我先关着。按「说话」继续", kept=True)
             if time.monotonic() > end:
                 self.ringing = False
-                return self.push(t="ended", why="The connection did not come back. Press Talk to go on", kept=True)
+                return self.push(t="ended", why="连接没恢复。按「说话」继续", kept=True)
             if not native.locked() and line.reaches(*parts.VOICE[1:]) and self.ringing:
                 self.ringing = False
                 return gone() and self.push(t="again", back=True)
@@ -876,7 +879,7 @@ class Session:
                 threading.Thread(target=self.goes_past, args=(self.call, most // 60), daemon=True).start()
             elif most and gone > .8 * most and self.warned != self.counted:
                 self.warned = self.counted
-                return self.push(t="note", text=f"This call nears your limit of {most // 60:g} minutes")
+                return self.push(t="note", text=f"这次通话快到你的 {most // 60:g} 分钟上限了")
         if word := meter.book.near():
             self.push(t="note", text=word)
 
@@ -1048,7 +1051,7 @@ class Session:
         elif d.on and not d.ending:             # while the last one is still being read and written, this is the next one
             d.end()
         elif self.pending:
-            self.push(t="note", text="Yes or no first")
+            self.push(t="note", text="先说行或不行")
         elif self.no_ears():
             self.push(t="note", text=self.no_ears())
         else:
@@ -1679,7 +1682,7 @@ class Session:
         what = held.let_go()
         self.terppilot.roll.stop()
         self.log("rolled", why=text)
-        self.push(t="note", text=f"Let go of {what}" if what else "Stopped scrolling")
+        self.push(t="note", text=f"已放开{what}" if what else "已停止滚动")
         with self.lane:
             if ended:
                 self.claims(text, ended)
@@ -2439,7 +2442,7 @@ class Session:
             return self.enough(text)
         if words.is_stop(text):
             if not (at_work or words.stops_all(text)):
-                return self.push(t="note", text="Nothing is running")
+                return self.push(t="note", text="什么都没在运行")
             self.stop(everybody=words.stops_all(text))
             return self.terppilot.clear.set()
         rest = self.called_off(text, time.perf_counter())
@@ -2472,7 +2475,7 @@ class Session:
         if waits:
             self.typed_out()
             if epoch != self.epoch:
-                self.push(t="result", status="stopped", text=f"Stopped before it began: {text}"[:200], ms=0)
+                self.push(t="result", status="stopped", text=f"开始前已停下：{text}"[:200], ms=0)
                 return dict(status="stopped", say="Stopped before it began.")
         self.push(t="job", text=text)
         if not self.alone:

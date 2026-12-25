@@ -27,15 +27,15 @@ HERE = Path(__file__).resolve().parent
 PLACES = (HERE.parent / "addons", HERE.parent / "data" / "addons")       # shipped ones, and his own
 # What an add-on can ask for, in the words he reads, and what it gets for it.
 MAY = dict(
-    windows=("read the window in front and work in it", {"desktop", "screens", "step"}),
-    words=("know what you said", {"said", "talk"}),
-    speak=("say things out loud", {"say", "know", "live", "waiting"}),
-    show=("show things in the bar and on the screen", {"push", "shell", "draw"}),
-    brain=("ask your AI models, which counts towards your plan", {"brain"}),
-    files=("read and write files", set()),
-    programs=("start programs and use Windows directly", set()),
-    network=("use the internet", set()),
-    private=("keep what it finds out of TerpPilot's own logs", set()))
+    windows=("读前面窗口并在里面干活", {"desktop", "screens", "step"}),
+    words=("知道你说了什么", {"said", "talk"}),
+    speak=("出声说话", {"say", "know", "live", "waiting"}),
+    show=("在胶囊条和屏幕上显示", {"push", "shell", "draw"}),
+    brain=("问你的 AI 模型，算套餐用量", {"brain"}),
+    files=("读写文件", set()),
+    programs=("启动程序并直接用 Windows", set()),
+    network=("上网", set()),
+    private=("它找到的东西不进 TerpPilot 日志", set()))
 ALWAYS = {"approve", "log", "data", "here", "name"}
 PLAIN = set("""__future__ abc array base64 bisect calendar collections colorsys contextlib copy dataclasses datetime decimal difflib enum fractions functools hashlib heapq html
     itertools json locale logging math numbers operator queue random re secrets statistics string struct textwrap threading time tomllib traceback typing unicodedata uuid zoneinfo numpy""".split())
