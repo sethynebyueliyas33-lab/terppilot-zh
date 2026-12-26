@@ -69,6 +69,7 @@ def col(c): return {r[0]: r[-1] for r in c.list.rows if r[-1]}
 
 
 def rules():
+    check("a cell that says inf, nan or 1e999 is no amount, and saying it back does not raise", all(count.amount(t) is None for t in ("inf", "-inf", "nan", "1e999")) and count.amount("$1,200") == 1200 and isinstance(count.told_text("inf"), str))
     R = count.Rows([(i, r[0], []) for i, r in enumerate(stock())]); get = lambda t: [(" ".join(x.name), x.value) for x in count.heard_as(t, R)]
     for text, want in (("Blue mugs, fourteen.", [("blue mugs", 14)]), ("Tea towels, 6, no, 16.", [("tea towels", 16)]), ("Fourteen blue mugs, six tea towels", [("blue mugs", 14), ("tea towels", 6)]), ("Screws 5 mm, 40", [("screws 5 mm", 40)]),
                        ("a hundred and five", [("", 105)]), ("two dozen", [("", 24)]), ("1,200", [("", 1200)]), ("one four", [("", 14)]), ("napkins, for.", [("napkins", 4)]), ("napkins 14, 6", [("napkins", [14, 6])]), ("Napkins none", [("napkins", 0)])):

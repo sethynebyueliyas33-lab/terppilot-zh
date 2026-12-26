@@ -264,9 +264,10 @@ def written(value):
 
 def amount(text):
     try:
-        return float(re.sub(r"[\s,$\u20ac\u00a3]", "", str(text)))
+        got = float(re.sub(r"[\s,$\u20ac\u00a3]", "", str(text)))
     except ValueError:
         return None
+    return got if got == got and got not in (float("inf"), float("-inf")) else None       # a cell that says inf, nan or 1e999 is no amount: int() of it would raise where it is said back
 
 
 def listed(some, last="and"):
