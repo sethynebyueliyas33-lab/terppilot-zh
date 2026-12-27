@@ -120,6 +120,7 @@ def pretend():
                         "": "That did not work: the program did not take it."}.items(): check(f"for him: {e}", plain.failed(e) == said, plain.failed(e))
         check("a password is not read out", "secret" not in plain.lacks(dict(id=1, value="secret"), dict(label="Password", value="***", is_password=True)))
         long = plain.why("the page says " + "word " * 60); check("cut between two words", long.endswith("word ...") and len(long) < 170, long)
+        check("a NUL in the trouble is not a place held for a name", plain.why("bad \0" + "9\0 thing") == "bad 9 thing" and plain.why("'Save' is disabled \0" + "9\0") == "'Save' is disabled 9", plain.why("bad \0" + "9\0 thing"))
         for code in tongue.ALL:
             tongue.code = code; texts = [plain.failed("he said no"), plain.stuck(dict(do="click", id=1), "Save", "'Save' is disabled", 2), plain.stuck(dict(do="menu", path=["File", "Save"]), "", "UIA failed", 0), plain.stuck(dict(do="click", id=1), "Save", "UIA timeout", 1), plain.stuck(dict(do="click", id=1), "Save", "I did not get that step right", 0), plain.why("the window did not react"), "I found no way to do the rest. Say it in other words, or tell me what to press.", plain.broke(0), plain.broke(1), plain.broke(3),
                                           plain.unseen("pressed Save", plain.lacks("Saved"), ["Ready"]), plain.unseen("", plain.lacks(dict(id=1, selected=True), dict(label="Wi-Fi"))), plain.unshown(""), plain.declined("Press Save", 1), plain.declined("Press Save")]

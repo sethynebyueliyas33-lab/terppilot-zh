@@ -53,7 +53,7 @@ def yours(text):
 def why(e):
     """The reason alone, without a full stop, to stand behind a colon."""
     names = []                                  # what stands in quotes is from the screen: no order, and not about him
-    text = QUOTED.sub(lambda m: names.append(m[0]) or f"\0{len(names) - 1}\0", " ".join(str(e).split()))
+    text = QUOTED.sub(lambda m: names.append(m[0]) or f"\0{len(names) - 1}\0", " ".join(str(e).split()).replace("\0", ""))       # a NUL in the trouble itself would be taken for a place held for a name
     text = next((hit.expand(said) for rule, said in KNOWN if (hit := rule.search(text))), None) or yours(ORDERS.sub(lambda m: m[0] if not m.start() and m[0][0].isupper() else "", text, count=1).rstrip(" ."))       # "Click into the box first": that one is for him
     return tongue.say(short(re.sub("\0(\\d+)\0", lambda m: names[int(m[1])], text)) or "the program did not take it")
 
