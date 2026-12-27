@@ -259,6 +259,8 @@ def told_text(text):
 
 
 def written(value):
+    if isinstance(value, float) and (value != value or value in (float("inf"), float("-inf"))):
+        return str(value)       # adding to a cell near 1e308 can overflow to inf, and int() of it (or of nan) would raise where the number is written or said back
     return value if isinstance(value, str) else str(int(value)) if value == int(value) else str(round(value, 4))
 
 
