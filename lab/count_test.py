@@ -70,6 +70,7 @@ def col(c): return {r[0]: r[-1] for r in c.list.rows if r[-1]}
 
 def rules():
     check("a cell that says inf, nan or 1e999 is no amount, and saying it back does not raise", all(count.amount(t) is None for t in ("inf", "-inf", "nan", "1e999")) and count.amount("$1,200") == 1200 and isinstance(count.told_text("inf"), str))
+    check("a negative count is said back, not raised on", count.told(-40) == "minus four zero" and count.told(-14) == "minus one four" and count.told(-5) == "minus five" and count.told(40) == "four zero")
     check("a sum that overflows to inf is written as it is, not raised on", count.written(1e308 + 1e308) == "inf" and count.written(float("nan")) == "nan" and count.written(14.0) == "14" and count.written(1.23456) == "1.2346")
     R = count.Rows([(i, r[0], []) for i, r in enumerate(stock())]); get = lambda t: [(" ".join(x.name), x.value) for x in count.heard_as(t, R)]
     for text, want in (("Blue mugs, fourteen.", [("blue mugs", 14)]), ("Tea towels, 6, no, 16.", [("tea towels", 16)]), ("Fourteen blue mugs, six tea towels", [("blue mugs", 14), ("tea towels", 6)]), ("Screws 5 mm, 40", [("screws 5 mm", 40)]),

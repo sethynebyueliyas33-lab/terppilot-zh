@@ -247,6 +247,8 @@ def heard_as(text, rows, waiting=False):
 
 def told(value):
     """As it is said back. Fourteen and forty sound alike, so these come digit by digit."""
+    if isinstance(value, int) and value < 0:
+        return "minus " + told(-value)       # a cell can hold -40: % 100 made it look like a round ten, and int("-") raised where it is said back
     if isinstance(value, int) and (13 <= value % 100 <= 19 or value % 100 >= 30 and value % 10 == 0):
         return " ".join(SAID[int(x)] for x in str(value))
     return SAID[value] if value in SAID else written(value)
